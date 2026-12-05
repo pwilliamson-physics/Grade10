@@ -35,11 +35,6 @@
     font-size: 2.25rem;
     letter-spacing: 0.02em;
   }
-  header p {
-    margin: 0.5rem 0 0;
-    opacity: 0.9;
-    font-size: 1.05rem;
-  }
   header a.repo-link {
     display: inline-block;
     margin-top: 1.25rem;
@@ -140,20 +135,12 @@
     font-style: italic;
     font-size: 0.92rem;
   }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.85rem;
-    padding-bottom: 2rem;
-  }
-  footer a { color: var(--accent); }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Grade 10 Physics</h1>
-  <p>A growing library of workbooks and resources, organised by topic</p>
   <a class="repo-link" href="https://github.com/pwilliamson-physics/Grade10/tree/main/units" target="_blank" rel="noopener">Browse units on GitHub &rarr;</a>
 </header>
 
@@ -163,12 +150,34 @@
   <section class="topic">
     <div class="topic-header">
       <h2>Mechanics</h2>
-      <span class="status ready">1 resource</span>
+      <span class="status ready">2 resources</span>
     </div>
     <ul class="resource-list">
       <li>
         <a href="units/mechanics/motion_graphs_motorbike.html" target="_blank" rel="noopener">Motion Graphs &mdash; A Motorbike&rsquo;s Journey</a>
         <p>Labelling and interpreting distance&ndash;time graphs, and calculating speed and velocity from their gradient, using a motorbike&rsquo;s journey as the worked example.</p>
+      </li>
+      <li>
+        <a href="units/mechanics/crumple_zones_and_impulse.html" target="_blank" rel="noopener">Crumple Zones and Impulse</a>
+        <p>Momentum and impulse in a car crash, using F = &Delta;p &divide; &Delta;t to explain how crumple zones, seat belts and airbags reduce the force by extending collision time.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Radioactivity -->
+  <section class="topic">
+    <div class="topic-header">
+      <h2>Radioactivity</h2>
+      <span class="status ready">2 resources</span>
+    </div>
+    <ul class="resource-list">
+      <li>
+        <a href="units/radioactivity/uses_of_radioactive_sources.html" target="_blank" rel="noopener">Choosing a Radioactive Source</a>
+        <p>Nine real-world scenarios for picking the best radioactive source by radiation type, penetration, half-life and safety.</p>
+      </li>
+      <li>
+        <a href="units/radioactivity/decay_equations.html" target="_blank" rel="noopener">Decay Equations</a>
+        <p>Writing and balancing alpha and beta-minus decay equations, including identifying the daughter nucleus and the electron antineutrino.</p>
       </li>
     </ul>
   </section>
@@ -181,17 +190,13 @@
     </div>
     <ul class="resource-list">
       <li>
-        <a href="units/tools/science_toolkit_basics_concept_check.html" target="_blank" rel="noopener">Science Toolkit Basics &mdash; Concept Check</a>
+        <a href="units/tools/science_toolkit_basics_concept_check.html" target="_blank" rel="noopener">Science Toolkit Basics</a>
         <p>Converting metric prefixes, rounding, scientific notation, and significant figures &mdash; a self-marking concept check of the core physics toolkit.</p>
       </li>
     </ul>
   </section>
 
 </main>
-
-<footer>
-  <p>Part of the <a href="https://github.com/pwilliamson-physics/Grade10" target="_blank" rel="noopener">Grade10</a> repository.</p>
-</footer>
 
 </body>
 </html>
