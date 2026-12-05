@@ -1,0 +1,145 @@
+/* Radioactivity unit: shared lesson styles.
+   Palette and components follow decay_equations.html so every page in the unit matches.
+   VOICE everyday, classroom: calm, readable, one idea per section
+   IDEA a printed science workbook: cover, numbered topics, key boxes, check questions
+   PICTURE each lesson opens with one large working diagram (timeline, absorber, decay graph)
+   COLOUR navy ink, teal working colour, amber accent on a pale page
+   TYPE system sans for text, Cambria for nuclide notation
+   LAYOUT one 920px column; cover band, then topic cards; stacks cleanly below 600px */
+:root{
+  --navy:#173a5e; --teal:#0e7c86; --teal-dark:#0a5b62; --amber:#d98324;
+  --soft-blue:#eaf3fb; --soft-amber:#fdf1e2; --soft-green:#eaf7ee; --soft-grey:#f4f6f8;
+  --purple:#6b4c9a; --soft-purple:#f1ebf9;
+  --line:#b9c6d3; --ink:#1f2933; --muted:#5b6b78; --border:#d7e0e8; --page:#f7f9fb;
+  --good:#2f8f4e; --bad:#c0392b; --soft-bad:#fbebea;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--page);line-height:1.55;font-size:16.5px;overflow-x:clip}
+img{max-width:100%;height:auto}
+a{color:var(--teal-dark)}
+main{max-width:920px;margin:0 auto;padding:1.5rem max(16px,2.5rem) 4rem}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.55rem max(16px,1.5rem)}
+.topbar .unit{font-weight:700;font-size:.95rem}
+.topbar .where{font-size:.88rem;opacity:.85}
+.topbar nav{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
+.topbar nav a{color:#fff;text-decoration:none;font-size:.85rem;padding:.3rem .65rem;border:1px solid rgba(255,255,255,.35);border-radius:6px;white-space:nowrap}
+.topbar nav a:hover,.topbar nav a:focus-visible{background:rgba(255,255,255,.15)}
+
+/* cover */
+.cover{background:linear-gradient(135deg,var(--navy),var(--teal-dark));color:#fff;border-radius:14px;padding:clamp(1.4rem,4vw,2.4rem);margin-bottom:1.6rem}
+.cover .kicker{font-size:.95rem;opacity:.9;margin:0 0 .3rem}
+.cover h1{margin:0 0 1rem;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1;text-wrap:balance}
+.goals{background:rgba(255,255,255,.12);border-left:4px solid #fff;border-radius:6px;padding:.9rem 1.1rem;font-size:.95rem}
+.goals ul{margin:.4rem 0 0;padding-left:1.2rem}
+.goals .as{display:inline-block;background:rgba(255,255,255,.2);border-radius:4px;padding:0 .4rem;font-size:.8rem;margin-left:.3rem;white-space:nowrap}
+
+/* topic cards */
+section.topic{background:#fff;border:1px solid var(--border);border-radius:12px;padding:clamp(1.1rem,3vw,1.8rem) clamp(1rem,3vw,2rem);margin-bottom:1.6rem}
+section.topic h2{color:var(--navy);font-size:1.4rem;margin-top:0;border-bottom:3px solid var(--amber);padding-bottom:.4rem}
+section.topic h3{color:var(--teal-dark);font-size:1.08rem;margin-top:1.6rem}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.split figure{margin:0}
+figure figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+
+/* boxes */
+.keybox{background:var(--soft-blue);border:1px solid #c7ddef;border-radius:8px;padding:.9rem 1.1rem;margin:.9rem 0}
+.keybox strong{color:var(--navy)}
+.keyword{background:var(--soft-amber);border-left:4px solid var(--amber);border-radius:6px;padding:.7rem 1rem;margin:.9rem 0;font-size:.95rem}
+.keyword b{color:#a85f12}
+.example{background:var(--soft-green);border:1px solid #bfe3cc;border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.tok{background:var(--soft-purple);border:1px solid #d9cbee;border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.tok strong{color:var(--purple)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 0;padding:0;list-style:none}
+.vocab li{background:var(--soft-grey);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;font-size:.95rem}
+.vocab b{display:block;color:var(--navy)}
+
+/* questions */
+.question{background:var(--soft-grey);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.2rem;margin:.9rem 0}
+.question .qnum{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:.82rem;width:1.9rem;height:1.9rem;line-height:1.9rem;text-align:center;border-radius:50%;margin-right:.5rem}
+.opts{display:grid;gap:.4rem;margin:.6rem 0}
+.opts label{display:flex;gap:.6rem;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:6px;padding:.55rem .75rem;cursor:pointer;min-height:44px}
+.opts label:hover{border-color:var(--teal)}
+.opts input{margin-top:.3rem;accent-color:var(--teal)}
+.opts label.right{border-color:var(--good);background:var(--soft-green)}
+.opts label.wrong{border-color:var(--bad);background:var(--soft-bad)}
+.check-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.4rem}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:6px;padding:.55rem 1rem;font-size:.92rem;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--teal-dark)}
+.btn:focus-visible,.opts label:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal)}
+.fb{font-size:.92rem;font-weight:600}
+.fb.good{color:var(--good)}
+.fb.bad{color:var(--bad)}
+.why{font-size:.92rem;color:var(--ink);margin:.4rem 0 0}
+
+/* teacher slot and footer nav */
+.teacher{border:2px dashed var(--line);border-radius:12px;padding:1rem 1.4rem;margin-bottom:1.6rem;background:#fff}
+.teacher h2{font-size:1.1rem;color:var(--muted);margin:0 0 .3rem}
+.teacher p{margin:.2rem 0;color:var(--muted);font-size:.95rem}
+.teacher ul{margin:.4rem 0 0;padding-left:1.2rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.pager a{display:block;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;text-decoration:none;color:var(--navy);flex:1 1 14rem}
+.pager a span{display:block;font-size:.8rem;color:var(--muted)}
+.pager a.next{text-align:right}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft-blue);color:var(--navy)}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .topbar nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.topbar,.pager,.teacher{display:none}body{background:#fff}section.topic{break-inside:avoid}}
+
+/* glossary panel */
+.topbar .gbtn{background:var(--amber);color:#fff;border:0;border-radius:6px;padding:.3rem .8rem;font-size:.85rem;font-weight:700;cursor:pointer;min-height:32px}
+.topbar .gbtn:hover,.topbar .gbtn:focus-visible{background:#b86b17;outline:2px solid #fff;outline-offset:1px}
+.gloss-back{position:fixed;inset:0;background:rgba(23,58,94,.35);z-index:20}
+.gloss{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:21;display:flex;flex-direction:column;box-shadow:-6px 0 24px rgba(23,58,94,.18)}
+.gloss[hidden],.gloss-back[hidden]{display:none}
+.gloss header{background:var(--navy);color:#fff;padding:.8rem 1rem;display:flex;align-items:center;gap:.6rem}
+.gloss header h2{margin:0;font-size:1.2rem;flex:1}
+.gloss .x{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;font-size:1rem;min-width:40px;min-height:40px;cursor:pointer}
+.gloss .tools{padding:.8rem 1rem;border-bottom:1px solid var(--border);display:grid;gap:.6rem;background:var(--soft-grey)}
+.gloss .langs{display:flex;flex-wrap:wrap;gap:.35rem}
+.gloss .langs button,.gloss .scope button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.3rem .75rem;font-size:.88rem;cursor:pointer;min-height:36px}
+.gloss .langs button[aria-pressed=true],.gloss .scope button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.gloss .row2{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.gloss input[type=search]{flex:1 1 12rem;font-size:16px;padding:.45rem .7rem;border:1px solid var(--line);border-radius:6px}
+.gloss .scope{display:flex;gap:.35rem}
+.gloss .list{overflow-y:auto;padding:.4rem 1rem 1.5rem;flex:1}
+.gloss dl{margin:0}
+.gloss .item{border-bottom:1px solid var(--border);padding:.7rem 0}
+.gloss dt{font-weight:700;color:var(--navy)}
+.gloss dt .ls{font-weight:400;font-size:.78rem;color:var(--muted);margin-left:.4rem;white-space:nowrap}
+.gloss dd{margin:.15rem 0 0;font-size:.95rem}
+.gloss .tr{margin-top:.4rem;padding:.4rem .6rem;background:var(--soft-blue);border-radius:6px}
+.gloss .tr b{color:var(--teal-dark)}
+.gloss .note{font-size:.8rem;color:var(--muted);margin:.8rem 0 0}
+.gloss .empty{color:var(--muted);padding:1rem 0}
+
+/* nuclide notation: <span class="nuc"><span class="az"><span>238</span><span>92</span></span>U</span> */
+.nuc{display:inline-flex;align-items:center;font-family:"Cambria Math",Cambria,Georgia,"Times New Roman",serif;font-size:1.25em;white-space:nowrap}
+.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.6em;line-height:1.05;margin-right:.08em}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .7rem;justify-content:center;background:#fff;border:1px solid #c7ddef;border-radius:6px;padding:.5rem 1rem;margin:.6rem 0;font-size:1.2rem}
+.eq .op{font-family:Georgia,serif;color:#3a4753}
+details.ans{margin-top:.5rem}
+details.ans summary{cursor:pointer;color:var(--teal-dark);font-weight:600;min-height:32px}
+details.ans div{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.6rem .8rem;margin-top:.3rem}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.ctrls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.seg{display:inline-flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
+.seg button{background:#fff;color:var(--teal-dark);border:0;padding:.5rem .9rem;font-size:.92rem;cursor:pointer;min-height:44px}
+.seg button+button{border-left:1px solid var(--teal)}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.stat{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+.callout{background:var(--soft-blue);border-radius:8px;padding:.6rem .9rem;font-size:.95rem}

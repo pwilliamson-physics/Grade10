@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 The Changing Atom</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+/* Lesson 1 only: the timeline picture and model drawings */
+.tl{background:#fff;border-radius:10px;padding:1rem 1rem .8rem;color:var(--ink);margin-top:1.2rem}
+.tl h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.tl .hint{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+.track{position:relative;height:96px;margin:0 16px}
+.track .axis{position:absolute;left:0;right:0;top:46px;height:4px;background:var(--line);border-radius:2px}
+.track .now{position:absolute;top:46px;height:4px;background:var(--teal);border-radius:2px;left:0}
+.ev{position:absolute;top:34px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:3px solid var(--teal);background:#fff;cursor:pointer;padding:0;transition:transform .15s}
+.ev:hover,.ev:focus-visible{transform:scale(1.18);outline:none;box-shadow:0 0 0 3px var(--amber)}
+.ev.on{background:var(--teal);border-color:var(--teal-dark)}
+.ev.later{border-color:var(--line);border-style:dashed}
+.ev.later.on{background:var(--line)}
+.yl{position:absolute;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--navy);white-space:nowrap;top:72px}
+.yl.hi{top:8px}
+.yl.later{color:var(--muted);font-weight:400}
+.card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:1rem;align-items:center;background:var(--soft-blue);border:1px solid #c7ddef;border-radius:8px;padding:.8rem 1rem;margin-top:.6rem;min-height:132px}
+.card svg{width:110px;height:110px}
+.card .yr{font-size:1.6rem;font-weight:800;color:var(--navy);line-height:1}
+.card .who{font-weight:700;color:var(--teal-dark);margin:.15rem 0 .3rem}
+.card p{margin:0;font-size:.95rem}
+.card .tag{display:inline-block;font-size:.75rem;background:var(--line);color:#fff;border-radius:4px;padding:0 .4rem;margin-left:.4rem;vertical-align:middle}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.models figure{margin:0;background:var(--soft-grey);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center}
+.models svg{width:100%;max-width:200px;height:auto}
+.crt svg{width:100%;height:auto;display:block}
+.order{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.order button{background:#fff;border:1px solid var(--teal);color:var(--teal-dark);border-radius:6px;padding:.5rem .8rem;font-size:.92rem;cursor:pointer;min-height:44px}
+.order button:disabled{opacity:.35;cursor:default}
+.seq{counter-reset:s;list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.35rem}
+.seq li{counter-increment:s;background:#fff;border:1px solid var(--border);border-radius:6px;padding:.45rem .7rem}
+.seq li::before{content:counter(s) ". ";font-weight:700;color:var(--navy)}
+.seq li.right{border-color:var(--good);background:var(--soft-green)}
+.seq li.wrong{border-color:var(--bad);background:var(--soft-bad)}
+@media (max-width:640px){
+  .card{grid-template-columns:72px minmax(0,1fr)}
+  .card svg{width:72px;height:72px}
+  .models{grid-template-columns:minmax(0,1fr)}
+  .yl{font-size:.72rem}
+}
+</style>
+</head>
+<body data-page="lesson-01">
+<main>
+
+<section class="cover">
+  <p class="kicker">Lesson 1 · How the atom model has changed</p>
+  <h1>The changing atom: from Boyle to Thomson</h1>
+  <div class="goals">
+    <strong>By the end of this lesson you should be able to:</strong>
+    <ul>
+      <li>Place the main discoveries about the atom, from 1661 to 1904, on a timeline</li>
+      <li>Describe Dalton's model and the evidence for it <span class="as">AS 1</span></li>
+      <li>Explain how the discovery of the electron changed the model of the atom <span class="as">AS 1</span></li>
+    </ul>
+  </div>
+
+  <div class="tl" id="timeline">
+    <h2>Timeline of the atom, 1661 to 1932</h2>
+    <p class="hint">Select a point to read about it. Points are evenly spaced, not to scale. Dashed points come in Lesson 2.</p>
+    <div class="track" id="track"><div class="axis"></div><div class="now" id="now"></div></div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="topic" id="vocab">
+  <h2>Key words</h2>
+  <ul class="vocab">
+    <li><b>Element</b>A substance that cannot be broken down into simpler substances by chemical reactions.</li>
+    <li><b>Atom</b>The smallest part of an element that still has the properties of that element.</li>
+    <li><b>Model</b>A simplified picture or idea that explains what we observe and lets us make predictions.</li>
+    <li><b>Electron</b>A tiny, negatively charged particle found in every atom.</li>
+    <li><b>Cathode ray</b>A beam of electrons travelling from the negative electrode (cathode) of a vacuum tube.</li>
+    <li><b>Plum pudding model</b>Thomson's model: electrons spread through a ball of positive charge.</li>
+  </ul>
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. From an idea to a chemical element</h2>
+  <p>Around 400 BCE the Greek thinker Democritus argued that matter could not be cut into smaller pieces forever. He called the smallest piece <em>atomos</em>, meaning "uncuttable". It was an idea, not a conclusion from experiments, and most thinkers preferred Aristotle's four elements: earth, air, fire and water.</p>
+  <p>In 1661 Robert Boyle, in <em>The Sceptical Chymist</em>, argued that matter is made of tiny particles he called "corpuscles", combined in different ways. He based this on experiments with gases, not on the four elements.</p>
+  <p>In 1789 Antoine Lavoisier defined an element as a substance that cannot be broken down any further by chemical reactions. He published a list of 33 elements. Most are still elements today, but the list also included light and heat ("caloric").</p>
+  <div class="keyword"><b>Notice:</b> each step came from measurement. Boyle measured gases, and Lavoisier weighed what went into and came out of reactions very carefully.</div>
+</section>
+
+<section class="topic" id="s2">
+  <h2>2. Dalton's atoms (1803 to 1808)</h2>
+  <div class="split">
+    <div>
+      <p>John Dalton, an English teacher, used atoms to explain a pattern chemists had measured: elements always combine in fixed ratios of small whole numbers. Carbon and oxygen, for example, form two gases, and the mass of oxygen joined to the same mass of carbon is exactly twice as much in one as in the other.</p>
+      <div class="keybox">
+        <strong>Dalton's atomic theory</strong>
+        <ul>
+          <li>All matter is made of tiny particles called atoms.</li>
+          <li>Atoms cannot be divided, created or destroyed.</li>
+          <li>All atoms of one element are identical; atoms of different elements differ in mass.</li>
+          <li>Atoms join in small whole-number ratios to make compounds.</li>
+        </ul>
+      </div>
+      <p>Dalton pictured each atom as a <strong>tiny solid sphere</strong>, like a snooker ball, with nothing inside it.</p>
+    </div>
+    <figure>
+      <img src="img/dalton-symbols-1808.jpg" alt="Dalton's 1808 table of element symbols: circles with different markings for hydrogen, carbon, oxygen, copper, gold and others" width="600" height="815" loading="lazy">
+      <figcaption>Dalton's symbols for elements, from <em>A New System of Chemical Philosophy</em> (1808). Some, like "lime" and "soda", were later shown to be compounds.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="topic" id="s3">
+  <h2>3. Mendeleev's periodic table (1869)</h2>
+  <p>By the 1860s around 60 elements were known. Dmitri Mendeleev arranged them by atomic mass into rows and columns so that elements with similar properties sat together. Where the pattern did not fit, he left <strong>gaps</strong> and predicted the properties of elements nobody had found yet.</p>
+  <p>Gallium (1875), scandium (1879) and germanium (1886) were later discovered with the properties he predicted. A model that makes correct predictions is strong evidence that it is useful.</p>
+  <p>Explore the modern table: <a href="https://ptable.com/" target="_blank" rel="noopener">ptable.com, the dynamic periodic table</a>.</p>
+  <div class="keyword"><b>Question to think about:</b> why do elements in the same column behave in similar ways? Dalton's solid atoms cannot explain this. The answer needed something inside the atom.</div>
+</section>
+
+<section class="topic" id="s4">
+  <h2>4. Thomson finds the electron (1897)</h2>
+  <div class="split">
+    <div>
+      <p>Scientists had seen glowing "cathode rays" in vacuum tubes for decades. J.J. Thomson showed that the rays:</p>
+      <ul>
+        <li>bend towards a positive plate, so they carry <strong>negative charge</strong>;</li>
+        <li>are the same whatever metal the cathode is made of, so they come from <strong>every kind of atom</strong>;</li>
+        <li>are deflected so easily that each particle must be far lighter than a hydrogen atom. Today we know an electron is about 1800 times lighter.</li>
+      </ul>
+      <p>Thomson concluded that cathode rays are streams of tiny particles, later named <strong>electrons</strong>. Atoms were not indivisible after all.</p>
+    </div>
+    <figure class="crt">
+      <svg viewBox="-10 0 340 175" role="img" aria-label="Cathode ray tube: a beam from the cathode on the left passes between two plates and bends upward towards the positive plate">
+        <defs><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf3fb"/><stop offset="1" stop-color="#d4e5f3"/></linearGradient></defs>
+        <rect x="10" y="40" width="300" height="90" rx="45" fill="url(#glass)" stroke="#8fa9bf" stroke-width="2"/>
+        <rect x="26" y="70" width="10" height="30" fill="#173a5e"/>
+        <text x="26" y="150" font-size="12" fill="#1f2933">cathode (−)</text>
+        <rect x="70" y="62" width="6" height="18" fill="#5b6b78"/><rect x="70" y="90" width="6" height="18" fill="#5b6b78"/>
+        <text x="73" y="30" text-anchor="middle" font-size="12" fill="#1f2933">anode</text>
+        <rect x="140" y="52" width="70" height="6" fill="#c0392b"/><text x="218" y="60" font-size="16" font-weight="700" fill="#c0392b">+</text>
+        <rect x="140" y="112" width="70" height="6" fill="#173a5e"/><text x="218" y="120" font-size="16" font-weight="700" fill="#173a5e">−</text>
+        <path d="M36 85 L140 85 Q190 85 250 62 L292 48" fill="none" stroke="#0e7c86" stroke-width="3"/>
+        <circle cx="292" cy="48" r="4" fill="#d98324"/>
+        <text x="300" y="150" text-anchor="end" font-size="12" fill="#0a5b62">beam bends towards +</text>
+      </svg>
+      <figcaption>A cathode ray tube. The beam bends towards the positive plate, so the particles are negative.</figcaption>
+    </figure>
+  </div>
+
+  <h3>The plum pudding model (1904)</h3>
+  <p>Atoms have no overall charge, so something positive must balance the electrons. Thomson suggested the atom is a ball of <strong>evenly spread positive charge</strong> with electrons dotted through it, like fruit in a Christmas pudding.</p>
+  <div class="models">
+    <figure>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Dalton's model: a plain solid sphere"><use href="#m-dalton"/></svg>
+      <figcaption><strong>Dalton, 1803:</strong> a solid, indivisible sphere</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Thomson's model: a pink sphere of positive charge with blue electrons spread through it"><use href="#m-thomson"/></svg>
+      <figcaption><strong>Thomson, 1904:</strong> electrons in a sphere of positive charge</figcaption>
+    </figure>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Question</th><th>Dalton's model</th><th>Thomson's model</th></tr></thead>
+      <tbody>
+        <tr><td>Can the atom be divided?</td><td>No</td><td>Yes: electrons can be removed</td></tr>
+        <tr><td>What is inside?</td><td>Nothing; it is solid all the way through</td><td>Negative electrons in a spread-out positive charge</td></tr>
+        <tr><td>Main evidence</td><td>Elements combine in fixed whole-number ratios</td><td>Cathode rays are light, negative particles from every element</td></tr>
+        <tr><td>What it cannot explain</td><td>Electric charge; patterns in the periodic table</td><td>Results of the gold foil experiment (Lesson 2)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="topic" id="check">
+  <h2>5. Check your understanding</h2>
+
+  <div class="question">
+    <p><span class="qnum">1</span>Select the events in the order they happened, earliest first.</p>
+    <div class="order" id="orderBtns"></div>
+    <ol class="seq" id="orderSeq"></ol>
+    <div class="check-row"><button class="btn" id="orderCheck" type="button">Check order</button><button class="btn ghost" id="orderReset" type="button">Start again</button><span class="fb" id="orderFb" aria-live="polite"></span></div>
+  </div>
+
+  <div class="question" data-answer="c">
+    <p><span class="qnum">2</span>Which observation did Dalton's atomic theory explain?</p>
+    <div class="opts">
+      <label><input type="radio" name="q2" value="a"> Atoms contain negative particles</label>
+      <label><input type="radio" name="q2" value="b"> Cathode rays bend in an electric field</label>
+      <label><input type="radio" name="q2" value="c"> Elements combine in fixed ratios of small whole numbers</label>
+      <label><input type="radio" name="q2" value="d"> Some alpha particles bounce back from gold foil</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Fixed whole-number ratios make sense if compounds are built from whole atoms joined in set numbers.</p>
+  </div>
+
+  <div class="question" data-answer="b">
+    <p><span class="qnum">3</span>Cathode rays bend towards a positively charged plate. What does this show?</p>
+    <div class="opts">
+      <label><input type="radio" name="q3" value="a"> The rays are positively charged</label>
+      <label><input type="radio" name="q3" value="b"> The rays are negatively charged</label>
+      <label><input type="radio" name="q3" value="c"> The rays have no charge</label>
+      <label><input type="radio" name="q3" value="d"> The rays are a type of light</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Opposite charges attract, so a beam pulled towards a positive plate must be negative.</p>
+  </div>
+
+  <div class="question" data-answer="d">
+    <p><span class="qnum">4</span>Why did Thomson's discovery mean Dalton's model had to change?</p>
+    <div class="opts">
+      <label><input type="radio" name="q4" value="a"> It showed atoms of one element have different masses</label>
+      <label><input type="radio" name="q4" value="b"> It showed atoms are mostly empty space</label>
+      <label><input type="radio" name="q4" value="c"> It showed elements cannot be broken down</label>
+      <label><input type="radio" name="q4" value="d"> It showed atoms contain smaller particles, so they are not indivisible</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Dalton said atoms cannot be divided. Electrons come out of every kind of atom, so atoms must have parts.</p>
+  </div>
+
+  <div class="question" data-answer="a">
+    <p><span class="qnum">5</span>In the plum pudding model, what balances the negative charge of the electrons?</p>
+    <div class="opts">
+      <label><input type="radio" name="q5" value="a"> Positive charge spread evenly through the whole atom</label>
+      <label><input type="radio" name="q5" value="b"> A small positive nucleus at the centre</label>
+      <label><input type="radio" name="q5" value="c"> Neutrons</label>
+      <label><input type="radio" name="q5" value="d"> Nothing; atoms are negatively charged</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Thomson had no evidence for a nucleus yet. That comes from Rutherford in Lesson 2.</p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Lesson pages"></nav>
+</main>
+
+<!-- Shared model drawings, used by the timeline and the model figures -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gDal" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#e9edf1"/><stop offset="1" stop-color="#7d8b98"/></radialGradient>
+    <radialGradient id="gTho" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffd9e6"/><stop offset="1" stop-color="#e2729a"/></radialGradient>
+    <g id="m-dalton"><circle cx="100" cy="100" r="78" fill="url(#gDal)"/></g>
+    <g id="m-thomson"><circle cx="100" cy="100" r="80" fill="url(#gTho)"/>
+      <g fill="#173a5e"><circle cx="70" cy="62" r="8"/><circle cx="122" cy="56" r="8"/><circle cx="148" cy="98" r="8"/><circle cx="56" cy="110" r="8"/><circle cx="100" cy="100" r="8"/><circle cx="128" cy="142" r="8"/><circle cx="80" cy="148" r="8"/></g>
+      <g fill="#c0392b" font-size="20" font-weight="700" text-anchor="middle"><text x="95" y="72">+</text><text x="72" y="92">+</text><text x="128" y="88">+</text><text x="110" y="128">+</text><text x="70" y="140">+</text><text x="150" y="132">+</text><text x="100" y="160">+</text></g></g>
+    <g id="m-nuclear"><circle cx="100" cy="100" r="80" fill="#f4f6f8" stroke="#b9c6d3" stroke-dasharray="4 4"/><circle cx="100" cy="100" r="9" fill="#c0392b"/>
+      <g fill="#173a5e"><circle cx="60" cy="50" r="6"/><circle cx="150" cy="70" r="6"/><circle cx="140" cy="150" r="6"/><circle cx="45" cy="130" r="6"/></g></g>
+    <g id="m-bohr"><g fill="none" stroke="#b9c6d3" stroke-width="2"><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="82"/></g><circle cx="100" cy="100" r="11" fill="#c0392b"/>
+      <g fill="#173a5e"><circle cx="134" cy="100" r="6"/><circle cx="66" cy="100" r="6"/><circle cx="100" cy="42" r="6"/><circle cx="141" cy="141" r="6"/><circle cx="18" cy="100" r="6"/></g></g>
+    <g id="m-book"><rect x="48" y="40" width="104" height="124" rx="6" fill="#173a5e"/><rect x="58" y="50" width="84" height="104" fill="#fff"/><g stroke="#b9c6d3" stroke-width="5"><line x1="70" y1="72" x2="130" y2="72"/><line x1="70" y1="92" x2="130" y2="92"/><line x1="70" y1="112" x2="130" y2="112"/><line x1="70" y1="132" x2="110" y2="132"/></g></g>
+    <g id="m-table"><g fill="#0e7c86"><rect x="30" y="50" width="22" height="22"/><rect x="148" y="50" width="22" height="22"/></g><g fill="#5fb3ba"><rect x="30" y="76" width="22" height="22"/><rect x="56" y="76" width="22" height="22"/><rect x="96" y="76" width="22" height="22"/><rect x="122" y="76" width="22" height="22"/><rect x="148" y="76" width="22" height="22"/></g><g fill="#0e7c86"><rect x="30" y="102" width="22" height="22"/><rect x="56" y="102" width="22" height="22"/><rect x="96" y="102" width="22" height="22"/><rect x="122" y="102" width="22" height="22"/><rect x="148" y="102" width="22" height="22"/></g><rect x="74" y="128" width="22" height="22" fill="none" stroke="#d98324" stroke-width="3" stroke-dasharray="4 3"/><text x="85" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#d98324">?</text></g>
+    <g id="m-neutron"><circle cx="100" cy="100" r="34" fill="#fdf1e2"/><g><circle cx="88" cy="90" r="14" fill="#c0392b"/><circle cx="112" cy="90" r="14" fill="#9aa7b3"/><circle cx="88" cy="114" r="14" fill="#9aa7b3"/><circle cx="112" cy="114" r="14" fill="#c0392b"/></g></g>
+    <g id="m-proton"><circle cx="100" cy="100" r="30" fill="#c0392b"/><text x="100" y="112" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">+</text></g>
+  </defs>
+</svg>
+
+<script src="unit.js"></script>
+<script>
+{
+  const EVENTS = [
+    {y:1661, who:'Robert Boyle', m:'m-book', t:'Argues in The Sceptical Chymist that matter is made of tiny particles ("corpuscles"), not the four classical elements.'},
+    {y:1789, who:'Antoine Lavoisier', m:'m-book', t:'Defines an element as a substance that cannot be broken down by chemical reactions, and lists 33 of them.'},
+    {y:1803, who:'John Dalton', m:'m-dalton', t:'Proposes that each element is made of identical, indivisible atoms that join in whole-number ratios. Model: a solid sphere.'},
+    {y:1869, who:'Dmitri Mendeleev', m:'m-table', t:'Arranges the elements into a periodic table and leaves gaps for elements not yet discovered.'},
+    {y:1897, who:'J.J. Thomson', m:'m-thomson', t:'Shows cathode rays are negative particles far lighter than atoms: the electron. Atoms can be divided.'},
+    {y:1904, who:'J.J. Thomson', m:'m-thomson', t:'Proposes the plum pudding model: electrons spread through a sphere of positive charge.'},
+    {y:1909, who:'Geiger and Marsden', m:'m-nuclear', t:'Fire alpha particles at thin gold foil. A few bounce back, which the plum pudding model cannot explain.', later:1},
+    {y:1911, who:'Ernest Rutherford', m:'m-nuclear', t:'Proposes the nuclear model: a tiny, dense, positive nucleus with electrons around it.', later:1},
+    {y:1913, who:'Niels Bohr', m:'m-bohr', t:'Places electrons in fixed orbits (energy levels) around the nucleus.', later:1},
+    {y:1919, who:'Ernest Rutherford', m:'m-proton', t:'Identifies the proton as a particle inside every nucleus.', later:1},
+    {y:1932, who:'James Chadwick', m:'m-neutron', t:'Discovers the neutron, a neutral particle in the nucleus.', later:1}
+  ];
+  const N = EVENTS.length;
+  const pos = k => (k / (N - 1) * 100).toFixed(2) + '%';
+  const track = document.getElementById('track');
+  const card = document.getElementById('card');
+  document.getElementById('now').style.width = pos(EVENTS.findIndex(e => e.y === 1904));
+  const show = (e, btn) => {
+    track.querySelectorAll('.ev').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed', 'true');
+    card.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#' + e.m + '"/></svg><div><div class="yr"></div><div class="who"></div><p></p></div>';
+    card.querySelector('.yr').textContent = e.y;
+    card.querySelector('.who').textContent = e.who;
+    if (e.later) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = 'Lesson 2'; card.querySelector('.who').appendChild(s); }
+    card.querySelector('p').textContent = e.t;
+  };
+  EVENTS.forEach((e, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ev' + (e.later ? ' later' : '');
+    b.style.left = pos(k);
+    b.setAttribute('aria-label', e.y + ', ' + e.who);
+    b.addEventListener('click', () => show(e, b));
+    const l = document.createElement('span');
+    l.className = 'yl' + (k % 2 ? ' hi' : '') + (e.later ? ' later' : '');
+    l.style.left = pos(k);
+    l.textContent = e.y;
+    track.append(b, l);
+    if (k === 2) show(e, b);
+  });
+
+  // Ordering task
+  const ITEMS = [
+    ['Boyle describes "corpuscles"', 1661], ['Lavoisier defines an element', 1789], ['Dalton proposes his atomic theory', 1803],
+    ['Mendeleev publishes the periodic table', 1869], ['Thomson discovers the electron', 1897], ['Thomson proposes the plum pudding model', 1904]
+  ];
+  const btns = document.getElementById('orderBtns');
+  const seq = document.getElementById('orderSeq');
+  const ofb = document.getElementById('orderFb');
+  let picked = [];
+  const shuffled = [3, 0, 5, 2, 4, 1].map(n => ITEMS[n]);
+  const build = () => {
+    btns.innerHTML = ''; seq.innerHTML = ''; ofb.textContent = ''; picked = [];
+    shuffled.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = it[0];
+      b.addEventListener('click', () => {
+        picked.push(it); b.disabled = true;
+        const li = document.createElement('li'); li.textContent = it[0]; seq.appendChild(li);
+      });
+      btns.appendChild(b);
+    });
+  };
+  build();
+  document.getElementById('orderReset').addEventListener('click', build);
+  document.getElementById('orderCheck').addEventListener('click', () => {
+    if (picked.length < ITEMS.length) { ofb.textContent = 'Place all six events first.'; ofb.className = 'fb bad'; return; }
+    let right = 0;
+    [...seq.children].forEach((li, k) => {
+      const ok = picked[k][1] === ITEMS[k][1];
+      if (ok) right++;
+      li.className = ok ? 'right' : 'wrong';
+      li.textContent = picked[k][0] + (ok ? ' (' + picked[k][1] + ')' : '');
+    });
+    ofb.textContent = right === ITEMS.length ? '✓ All in order' : right + ' of 6 in the right place. Use the timeline and try again.';
+    ofb.className = 'fb ' + (right === ITEMS.length ? 'good' : 'bad');
+  });
+}
+</script>
+</body>
+</html>

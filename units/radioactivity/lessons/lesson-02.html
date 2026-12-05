@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 The Nuclear Atom</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+.foil{background:#0f2338;border-radius:10px;margin-top:1.2rem;padding:.9rem 1rem 1rem;color:#fff}
+.foil h2{font-size:1rem;margin:0 0 .2rem}
+.foil .hint{font-size:.85rem;opacity:.85;margin:0 0 .5rem}
+.foil .seg{border-color:#5fb3ba}
+.foil .seg button{background:transparent;color:#fff}
+.foil .seg button+button{border-left-color:#5fb3ba}
+.foil .seg button[aria-pressed=true]{background:#5fb3ba;color:#0f2338}
+.foil .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+.tally div{background:rgba(255,255,255,.08);border-radius:8px;padding:.45rem .6rem;font-size:.85rem}
+.tally b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.2rem;align-items:center}
+.builder select{font-size:16px;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;width:100%;min-height:44px}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+.counts div{background:var(--soft-grey);border:1px solid var(--border);border-radius:8px;padding:.5rem;text-align:center;font-size:.85rem}
+.counts b{display:block;font-size:1.5rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.bignuc{text-align:center;font-size:3rem}
+.bignuc .nuc{font-size:1em}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.models figure{margin:0;background:var(--soft-grey);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center}
+.models svg{width:100%;max-width:180px;height:auto}
+@media (max-width:640px){.builder,.models{grid-template-columns:minmax(0,1fr)}.tally div{font-size:.78rem}}
+</style>
+</head>
+<body data-page="lesson-02">
+<main>
+
+<section class="cover">
+  <p class="kicker">Lesson 2 · How the atom model has changed</p>
+  <h1>The nuclear atom</h1>
+  <div class="goals">
+    <strong>By the end of this lesson you should be able to:</strong>
+    <ul>
+      <li>Explain how the gold foil experiment led to the nuclear model <span class="as">AS 1</span></li>
+      <li>Describe atomic structure in terms of protons, neutrons and electrons <span class="as">AS 1</span></li>
+      <li>Represent an atom using nuclide notation <span class="as">AS 2</span></li>
+      <li>Recognise isotopes of an element <span class="as">AS 3</span></li>
+    </ul>
+  </div>
+
+  <div class="foil" id="sim">
+    <h2>The gold foil experiment</h2>
+    <p class="hint">Fire alpha particles at gold foil. Compare what the plum pudding model predicts with what Geiger and Marsden saw.</p>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Model">
+        <button type="button" data-m="pudding" aria-pressed="false">Plum pudding prediction</button>
+        <button type="button" data-m="nuclear" aria-pressed="true">What they observed</button>
+      </div>
+      <button class="btn" type="button" id="fire">Fire 25 particles</button>
+      <button class="btn ghost" type="button" id="clear">Clear</button>
+    </div>
+    <div class="fig"><svg id="foilSvg" viewBox="0 0 640 300" role="img" aria-label="Alpha particles from a source on the left hit a thin gold foil. Paths are drawn as they are fired."></svg></div>
+    <div class="tally" aria-live="polite">
+      <div><b id="tStraight">0</b>went almost straight through</div>
+      <div><b id="tDeflect">0</b>deflected by more than 10°</div>
+      <div><b id="tBack">0</b>bounced back (more than 90°)</div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. A surprising result (1909)</h2>
+  <p>Hans Geiger and Ernest Marsden, working for Ernest Rutherford, fired alpha particles at gold foil only a few hundred atoms thick. A screen around the foil flashed wherever a particle landed.</p>
+  <p>If the plum pudding model were right, the positive charge would be spread thinly through each atom. Nothing would be concentrated enough to push a fast alpha particle far off course, so every particle should pass through with tiny deflections.</p>
+  <div class="keybox">
+    <strong>What they saw</strong>
+    <ol>
+      <li>Most alpha particles went straight through the foil.</li>
+      <li>Some were deflected through large angles.</li>
+      <li>A very few, about 1 in 8000, bounced back towards the source.</li>
+    </ol>
+  </div>
+  <p>Rutherford said it was "as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you". The simulation above exaggerates how often this happens so you can see it.</p>
+</section>
+
+<section class="topic" id="s2">
+  <h2>2. Rutherford's nuclear model (1911)</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Observation</th><th>Conclusion</th></tr></thead>
+      <tbody>
+        <tr><td>Most particles went straight through</td><td>The atom is mostly empty space</td></tr>
+        <tr><td>Some were deflected through large angles</td><td>The centre of the atom is positively charged, so it repels the positive alpha particles</td></tr>
+        <tr><td>Very few bounced back</td><td>The positive charge and almost all the mass are packed into a tiny volume: the <strong>nucleus</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The nucleus is about 100&nbsp;000 times smaller across than the atom. If an atom were the size of a football stadium, the nucleus would be a pea on the centre spot.</p>
+  <div class="models">
+    <figure>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Nuclear model: a tiny red nucleus with electrons scattered far around it"><circle cx="100" cy="100" r="80" fill="#f4f6f8" stroke="#b9c6d3" stroke-dasharray="4 4"/><circle cx="100" cy="100" r="7" fill="#c0392b"/><g fill="#173a5e"><circle cx="60" cy="50" r="6"/><circle cx="150" cy="70" r="6"/><circle cx="140" cy="150" r="6"/><circle cx="45" cy="130" r="6"/></g></svg>
+      <figcaption><strong>Rutherford, 1911:</strong> a tiny positive nucleus, electrons outside, mostly empty space</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Bohr model: a nucleus with electrons on three circular orbits"><g fill="none" stroke="#b9c6d3" stroke-width="2"><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="82"/></g><circle cx="100" cy="100" r="10" fill="#c0392b"/><g fill="#173a5e"><circle cx="134" cy="100" r="6"/><circle cx="66" cy="100" r="6"/><circle cx="100" cy="42" r="6"/><circle cx="141" cy="141" r="6"/><circle cx="18" cy="100" r="6"/></g></svg>
+      <figcaption><strong>Bohr, 1913:</strong> electrons move in fixed orbits called energy levels</figcaption>
+    </figure>
+  </div>
+  <h3>Completing the picture</h3>
+  <ul>
+    <li><strong>1913, Niels Bohr:</strong> electrons can only exist in certain fixed orbits (energy levels). This explained why elements give out light of particular colours.</li>
+    <li><strong>1919, Ernest Rutherford:</strong> showed that the nucleus of hydrogen is a particle found in every nucleus: the <strong>proton</strong>.</li>
+    <li><strong>1932, James Chadwick:</strong> found the <strong>neutron</strong>, a neutral particle in the nucleus with about the same mass as a proton. It explained why nuclei are heavier than their protons alone.</li>
+  </ul>
+</section>
+
+<section class="topic" id="s3">
+  <h2>3. Inside the atom</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Particle</th><th>Where it is</th><th>Relative charge</th><th>Relative mass</th></tr></thead>
+      <tbody>
+        <tr><td>Proton</td><td>Nucleus</td><td>+1</td><td>1</td></tr>
+        <tr><td>Neutron</td><td>Nucleus</td><td>0</td><td>1</td></tr>
+        <tr><td>Electron</td><td>Around the nucleus</td><td>−1</td><td>about 1/1840 (almost 0)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A neutral atom has the same number of electrons as protons, so the charges cancel.</p>
+
+  <h3>Nuclide notation</h3>
+  <div class="split">
+    <div>
+      <p>We describe a nucleus with two numbers written beside its chemical symbol:</p>
+      <ul>
+        <li><strong>Mass number (A)</strong>, top left: protons + neutrons</li>
+        <li><strong>Atomic number (Z)</strong>, bottom left: protons only</li>
+      </ul>
+      <p>Number of neutrons = A − Z.</p>
+    </div>
+    <div class="eq" style="font-size:1.6rem"><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span> <span class="op">→</span> <span class="nuc"><span class="az"><span>12</span><span>6</span></span>C</span></div>
+  </div>
+
+  <h3>Isotopes</h3>
+  <p><strong>Isotopes</strong> are atoms of the same element with the same number of protons but different numbers of neutrons. They have the same chemistry but different masses, and some are unstable (radioactive). Carbon-12 and carbon-13 are stable; carbon-14 is radioactive.</p>
+
+  <div class="question" style="background:#fff">
+    <p><strong>Build a nucleus.</strong> Choose an isotope to see what it is made of.</p>
+    <div class="builder">
+      <div>
+        <label for="iso">Isotope</label>
+        <select id="iso"></select>
+        <div class="counts">
+          <div><b id="cP">6</b>protons</div>
+          <div><b id="cN">6</b>neutrons</div>
+          <div><b id="cE">6</b>electrons</div>
+        </div>
+      </div>
+      <div>
+        <div class="bignuc" id="isoNuc" aria-live="polite"></div>
+        <p class="callout" id="isoNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="task">
+  <h2>4. Formative task: Thomson to Rutherford</h2>
+  <p>Use the <a href="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_en.html" target="_blank" rel="noopener">PhET Rutherford scattering simulation</a> and your own research to explain how the gold foil results changed the model of the atom.</p>
+  <p><a class="btn" href="task-atomic-models.html">Open the task and criteria</a></p>
+</section>
+
+<section class="topic" id="check">
+  <h2>5. Check your understanding</h2>
+
+  <div class="question" data-answer="b">
+    <p><span class="qnum">1</span>Most alpha particles passed straight through the gold foil. What did this show?</p>
+    <div class="opts">
+      <label><input type="radio" name="q1" value="a"> The nucleus is positively charged</label>
+      <label><input type="radio" name="q1" value="b"> The atom is mostly empty space</label>
+      <label><input type="radio" name="q1" value="c"> Electrons are negatively charged</label>
+      <label><input type="radio" name="q1" value="d"> Gold atoms are very small</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Nothing got in the way of most particles, so most of the atom must be empty.</p>
+  </div>
+
+  <div class="question" data-answer="c">
+    <p><span class="qnum">2</span>How many neutrons are in <span class="nuc"><span class="az"><span>235</span><span>92</span></span>U</span>?</p>
+    <div class="opts">
+      <label><input type="radio" name="q2" value="a"> 92</label>
+      <label><input type="radio" name="q2" value="b"> 235</label>
+      <label><input type="radio" name="q2" value="c"> 143</label>
+      <label><input type="radio" name="q2" value="d"> 327</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Neutrons = A − Z = 235 − 92 = 143.</p>
+  </div>
+
+  <div class="question" data-answer="a">
+    <p><span class="qnum">3</span>Which pair are isotopes of the same element?</p>
+    <div class="opts">
+      <label><input type="radio" name="q3" value="a"> <span class="nuc"><span class="az"><span>35</span><span>17</span></span>Cl</span> and <span class="nuc"><span class="az"><span>37</span><span>17</span></span>Cl</span></label>
+      <label><input type="radio" name="q3" value="b"> <span class="nuc"><span class="az"><span>14</span><span>6</span></span>C</span> and <span class="nuc"><span class="az"><span>14</span><span>7</span></span>N</span></label>
+      <label><input type="radio" name="q3" value="c"> <span class="nuc"><span class="az"><span>40</span><span>18</span></span>Ar</span> and <span class="nuc"><span class="az"><span>40</span><span>20</span></span>Ca</span></label>
+      <label><input type="radio" name="q3" value="d"> <span class="nuc"><span class="az"><span>1</span><span>1</span></span>H</span> and <span class="nuc"><span class="az"><span>4</span><span>2</span></span>He</span></label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Both have 17 protons (chlorine) but 18 and 20 neutrons.</p>
+  </div>
+
+  <div class="question" data-answer="d">
+    <p><span class="qnum">4</span>Which particle was discovered last?</p>
+    <div class="opts">
+      <label><input type="radio" name="q4" value="a"> Electron</label>
+      <label><input type="radio" name="q4" value="b"> Proton</label>
+      <label><input type="radio" name="q4" value="c"> Nucleus</label>
+      <label><input type="radio" name="q4" value="d"> Neutron</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Electron 1897, nucleus 1911, proton 1919, neutron 1932. Neutrons have no charge, which made them hard to detect.</p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Lesson pages"></nav>
+</main>
+
+<script src="unit.js"></script>
+<script>
+{
+  // Gold foil simulator
+  const svg = document.getElementById('foilSvg');
+  const NS = 'http://www.w3.org/2000/svg';
+  const FX = 330, NUCLEI = [70, 110, 150, 190, 230];
+  let model = 'nuclear', counts = [0, 0, 0], seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  svg.innerHTML =
+    '<rect x="8" y="128" width="44" height="44" rx="4" fill="#5b6b78"/><rect x="44" y="144" width="12" height="12" fill="#d98324"/>' +
+    '<text x="30" y="194" text-anchor="middle" font-size="12" fill="#cfe0ee">source</text>' +
+    '<rect x="' + (FX - 4) + '" y="40" width="8" height="220" fill="#d9b44a" opacity=".55"/>' +
+    '<text x="' + FX + '" y="30" text-anchor="middle" font-size="12" fill="#cfe0ee">gold foil</text>' +
+    '<g id="atoms"></g><g id="paths"></g><g id="dots"></g>';
+  const atoms = svg.querySelector('#atoms'), paths = svg.querySelector('#paths'), dots = svg.querySelector('#dots');
+  const drawAtoms = () => {
+    atoms.innerHTML = NUCLEI.map(y => model === 'nuclear'
+      ? '<circle cx="' + FX + '" cy="' + y + '" r="18" fill="none" stroke="#5fb3ba" stroke-opacity=".35" stroke-dasharray="3 3"/><circle cx="' + FX + '" cy="' + y + '" r="3" fill="#ff6b5b"/>'
+      : '<circle cx="' + FX + '" cy="' + y + '" r="18" fill="#e2729a" fill-opacity=".45"/>').join('');
+  };
+  const path = y0 => {
+    // impact parameter from the nearest nucleus; deflection angle grows as it gets smaller
+    let near = NUCLEI.reduce((a, n) => Math.abs(y0 - n) < Math.abs(y0 - a) ? n : a, NUCLEI[0]);
+    let b = y0 - near, ang;
+    if (model === 'nuclear') ang = Math.sign(b || 1) * 2 * Math.atan(0.15 / Math.max(Math.abs(b), 0.01));
+    else ang = (rnd() - 0.5) * 0.03;
+    const L = 320, ex = FX + L * Math.cos(ang), ey = y0 + L * Math.sin(ang);
+    return {d: 'M56 ' + y0.toFixed(1) + ' L' + FX + ' ' + y0.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1), deg: Math.abs(ang) * 180 / Math.PI};
+  };
+  const tally = () => {
+    document.getElementById('tStraight').textContent = counts[0];
+    document.getElementById('tDeflect').textContent = counts[1];
+    document.getElementById('tBack').textContent = counts[2];
+  };
+  const fire = () => {
+    for (let k = 0; k < 25; k++) {
+      let y0 = 60 + rnd() * 180;
+      if (model === 'nuclear' && k === 12) y0 = NUCLEI[Math.floor(rnd() * 5)] + (rnd() - 0.5) * 0.2; // one close hit per volley
+      const p = path(y0);
+      const el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', p.d);
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', p.deg > 90 ? '#ffb15c' : p.deg > 10 ? '#ffd28f' : '#8ec9e8');
+      el.setAttribute('stroke-width', p.deg > 10 ? '2' : '1');
+      el.setAttribute('stroke-opacity', p.deg > 10 ? '1' : '.45');
+      paths.appendChild(el);
+      counts[p.deg > 90 ? 2 : p.deg > 10 ? 1 : 0]++;
+      if (!reduce) {
+        const len = el.getTotalLength();
+        el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
+        el.style.transition = 'stroke-dashoffset 1.1s linear ' + (k * 0.04) + 's';
+        requestAnimationFrame(() => requestAnimationFrame(() => { el.style.strokeDashoffset = 0; }));
+      }
+    }
+    tally();
+  };
+  const clear = () => { paths.innerHTML = ''; counts = [0, 0, 0]; tally(); };
+  document.querySelectorAll('#sim .seg button').forEach(b => b.addEventListener('click', () => {
+    model = b.dataset.m;
+    document.querySelectorAll('#sim .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    clear(); drawAtoms(); fire();
+  }));
+  document.getElementById('fire').addEventListener('click', fire);
+  document.getElementById('clear').addEventListener('click', clear);
+  drawAtoms(); fire();
+
+  // Isotope builder
+  const ISO = [
+    ['Hydrogen-1', 'H', 1, 1, 'The most common hydrogen. Its nucleus is a single proton.'],
+    ['Hydrogen-2 (deuterium)', 'H', 1, 2, 'A stable isotope of hydrogen with one neutron.'],
+    ['Hydrogen-3 (tritium)', 'H', 1, 3, 'Radioactive. Decays by beta emission with a half-life of about 12 years.'],
+    ['Carbon-12', 'C', 6, 12, 'The most common carbon, about 99% of all carbon. Stable.'],
+    ['Carbon-14', 'C', 6, 14, 'Radioactive. Used in carbon dating (Lesson 7).'],
+    ['Potassium-40', 'K', 19, 40, 'Radioactive. Found in bananas and in your body (Lesson 5).'],
+    ['Cobalt-60', 'Co', 27, 60, 'Radioactive gamma source used to sterilise medical equipment.'],
+    ['Uranium-235', 'U', 92, 235, 'Radioactive. The fuel in most nuclear power stations.'],
+    ['Uranium-238', 'U', 92, 238, 'Radioactive, about 99% of natural uranium.']
+  ];
+  const sel = document.getElementById('iso');
+  ISO.forEach((r, k) => { const o = document.createElement('option'); o.value = k; o.textContent = r[0]; sel.appendChild(o); });
+  sel.value = 3;
+  const showIso = () => {
+    const r = ISO[sel.value];
+    document.getElementById('cP').textContent = r[2];
+    document.getElementById('cN').textContent = r[3] - r[2];
+    document.getElementById('cE').textContent = r[2];
+    const n = document.getElementById('isoNuc');
+    n.innerHTML = '<span class="nuc"><span class="az"><span></span><span></span></span><span class="s"></span></span>';
+    const az = n.querySelectorAll('.az span');
+    az[0].textContent = r[3]; az[1].textContent = r[2];
+    n.querySelector('.s').textContent = r[1];
+    document.getElementById('isoNote').textContent = r[4];
+  };
+  sel.addEventListener('change', showIso);
+  showIso();
+}
+</script>
+</body>
+</html>

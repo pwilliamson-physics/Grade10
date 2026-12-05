@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 Half-Life Calculations</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+.ladder{background:#fff;border-radius:10px;padding:1rem;color:var(--ink);margin-top:1.2rem}
+.ladder h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.ladder .hint{font-size:.85rem;color:var(--muted);margin:0 0 .5rem}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:.7rem}
+.inputs label{display:grid;gap:.2rem;font-size:.88rem;color:var(--muted)}
+.inputs input,.inputs select{font-size:16px;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;min-height:44px}
+.rung{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 7.5rem;gap:.6rem;align-items:center;font-size:.92rem;margin:.2rem 0}
+.rung .t{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rung .bar{height:20px;border-radius:4px;background:var(--teal);min-width:2px}
+.rung .v{text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rung .frac{font-weight:400;color:var(--muted);font-size:.82rem;margin-left:.3rem}
+.qs{counter-reset:q}
+@media (max-width:520px){.rung{grid-template-columns:4.3rem minmax(0,1fr) 6.5rem;font-size:.85rem}}
+</style>
+</head>
+<body data-page="lesson-07">
+<main>
+
+<section class="cover">
+  <p class="kicker">Lesson 7 · Half-life</p>
+  <h1>Half-life calculations and carbon dating</h1>
+  <div class="goals">
+    <strong>By the end of this lesson you should be able to:</strong>
+    <ul>
+      <li>Calculate how much of a sample remains after a whole number of half-lives <span class="as">AS 6</span></li>
+      <li>Work out a half-life from data</li>
+      <li>Explain how carbon dating works and where its limits are <span class="as">AS 7</span></li>
+    </ul>
+  </div>
+
+  <div class="ladder" id="ladder">
+    <h2>The halving ladder</h2>
+    <p class="hint">Every half-life, what is left halves. Change the numbers to build your own ladder.</p>
+    <div class="inputs">
+      <label>Starting amount<input type="number" id="start" value="2400" min="1" inputmode="decimal"></label>
+      <label>Unit<select id="unit"><option>counts per second</option><option>Bq</option><option>g</option><option>nuclei</option></select></label>
+      <label>Half-life<input type="number" id="hl" value="6" min="0.001" step="any" inputmode="decimal"></label>
+      <label>Time unit<select id="tu"><option>hours</option><option>minutes</option><option>days</option><option>years</option></select></label>
+    </div>
+    <div id="rungs" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. Worked examples</h2>
+  <div class="example">
+    <p><strong>Finding what is left.</strong> Tritium (hydrogen-3) has a half-life of about 12 years. A sample contains 12 g. How much tritium is left after 36 years?</p>
+    <p>Number of half-lives = 36 ÷ 12 = 3.<br>12 g → 6 g → 3 g → <strong>1.5 g</strong>.</p>
+  </div>
+  <div class="example">
+    <p><strong>Finding the half-life.</strong> A sample of protactinium-234 falls from 120 g to 15 g in 3.5 minutes. What is its half-life?</p>
+    <p>120 → 60 → 30 → 15 is 3 halvings, so 3 half-lives take 3.5 minutes.<br>Half-life = 3.5 ÷ 3 ≈ <strong>1.2 minutes</strong>.</p>
+  </div>
+  <div class="keyword"><b>Method:</b> count the number of halvings, then use time = number of half-lives × half-life.</div>
+</section>
+
+<section class="topic" id="s2">
+  <h2>2. Practice questions</h2>
+  <div class="question"><p><span class="qnum">1</span>Sodium-25 has a half-life of 1 minute. What fraction remains after 3 minutes?</p>
+    <details class="ans"><summary>Show the answer</summary><div>3 half-lives: ½ × ½ × ½ = <strong>1/8</strong>.</div></details></div>
+  <div class="question"><p><span class="qnum">2</span>Technetium-99m has a half-life of 6 hours. A sample gives 2400 counts per second at 11:00 on Monday. (a) How many half-lives until it reaches 300 counts per second? (b) How long is that? (c) On what day and time?</p>
+    <details class="ans"><summary>Show the answer</summary><div>(a) 2400 → 1200 → 600 → 300: <strong>3 half-lives</strong>. (b) 3 × 6 = <strong>18 hours</strong>. (c) 11:00 Monday + 18 hours = <strong>05:00 on Tuesday</strong>.</div></details></div>
+  <div class="question"><p><span class="qnum">3</span>Xenon-133 is a radioactive gas used to diagnose lung problems. In 15 days its activity falls to 1/8 of its original value. What is its half-life?</p>
+    <details class="ans"><summary>Show the answer</summary><div>1/8 is 3 half-lives, so half-life = 15 ÷ 3 = <strong>5 days</strong>.</div></details></div>
+  <div class="question"><p><span class="qnum">4</span>Sodium-24 has a half-life of 15 hours. A sample has a count rate of 240 counts per minute. What will it be 60 hours later?</p>
+    <details class="ans"><summary>Show the answer</summary><div>60 ÷ 15 = 4 half-lives: 240 → 120 → 60 → 30 → <strong>15 counts per minute</strong>.</div></details></div>
+  <div class="question"><p><span class="qnum">5</span>A silver isotope has a half-life of 20 minutes. At 09:00 its count rate is 6400 counts per second. At what time will it be 200 counts per second?</p>
+    <details class="ans"><summary>Show the answer</summary><div>6400 → 3200 → 1600 → 800 → 400 → 200 is 5 half-lives = 100 minutes. 09:00 + 1 h 40 min = <strong>10:40</strong>.</div></details></div>
+  <div class="question"><p><span class="qnum">6</span>Cobalt-60 has a half-life of 5.27 years. (a) What percentage of a source remains after 10.54 years? (b) It must be stored until its activity is less than one-thousandth of today's. For how many half-lives, and how many years, is that?</p>
+    <details class="ans"><summary>Show the answer</summary><div>(a) 2 half-lives: 100% → 50% → <strong>25%</strong>. (b) Keep halving: after 10 half-lives the activity is 1/1024 of today's, just under one-thousandth. That is <strong>10 half-lives</strong>, or 10 × 5.27 = <strong>52.7 years</strong>.</div></details></div>
+  <div class="question"><p><span class="qnum">7</span>Our food contains potassium-40, with a half-life of 1.25 billion years. Strontium-90 from 1950s weapons tests has a half-life of 29 years and is taken up by bones in place of calcium. Both emit beta particles. Which is the greater concern if it gets into the body, and why?</p>
+    <details class="ans"><summary>Show the answer</summary><div>Strontium-90. Its much shorter half-life means a far higher activity for the same number of nuclei. It also stays in the bones and keeps irradiating the bone marrow for decades. Potassium-40 decays so slowly, and the body keeps a steady amount, that its dose is small.</div></details></div>
+</section>
+
+<section class="topic" id="s3">
+  <h2>3. Case study: caesium-137 after Chernobyl</h2>
+  <p>When the Chernobyl nuclear reactor exploded in 1986, caesium-137 was carried across Europe and washed out of clouds by rain. Caesium-137 has a half-life of about 30 years and emits beta particles.</p>
+  <p>In upland Wales and Cumbria the caesium stayed in the soil and grass, and sheep took it in as they grazed. Restrictions on moving and selling sheep from affected farms in the UK lasted until 2012, 26 years after the accident.</p>
+  <div class="keybox"><strong>Think:</strong> by 2026, 40 years after the accident, about 40% of the original caesium-137 is still there. How long until it falls to about one-thousandth? (Hint: use your answer to question 6.)</div>
+  <details class="ans"><summary>Show the answer</summary><div>About 10 half-lives: 10 × 30 = 300 years after 1986.</div></details>
+</section>
+
+<section class="topic" id="s4">
+  <h2>4. Carbon dating</h2>
+  <div class="split">
+    <div>
+      <ol>
+        <li>Cosmic rays in the upper atmosphere turn nitrogen-14 into radioactive carbon-14.</li>
+        <li>Plants take in carbon dioxide, and animals eat plants, so every living thing has the same tiny fraction of carbon-14 as the air.</li>
+        <li>When it dies it stops taking in carbon. Its carbon-14 decays with a half-life of 5730 years and is not replaced.</li>
+        <li>Measuring the carbon-14 left tells us how long ago it died.</li>
+      </ol>
+      <div class="eq"><span class="nuc"><span class="az"><span>14</span><span>6</span></span>C</span><span class="op">→</span><span class="nuc"><span class="az"><span>14</span><span>7</span></span>N</span><span class="op">+</span><span class="nuc"><span class="az"><span>0</span><span>−1</span></span>e</span><span class="op">+</span>ν̄</div>
+    </div>
+    <div class="keybox" style="margin-top:0">
+      <strong>Limits</strong>
+      <ul>
+        <li>Only works on things that were once alive: wood, bone, cloth, shell. Not rock or metal.</li>
+        <li>Works back to about 50 000 years. After about 9 half-lives too little carbon-14 is left to measure.</li>
+        <li>The amount of carbon-14 in the air has changed over time, so dates are calibrated using tree rings.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question"><p><span class="qnum">8</span>A living bone sample has an activity of 80 counts per minute. An antler of the same mass gives 20 counts per minute. How old is the antler?</p>
+    <details class="ans"><summary>Show the answer</summary><div>80 → 40 → 20 is 2 half-lives: 2 × 5730 = <strong>11 460 years</strong>.</div></details></div>
+</section>
+
+<section class="topic" id="task">
+  <h2>5. Formative task: carbon dating</h2>
+  <p>Write a magazine article explaining carbon dating, how it has changed our understanding of history, and its benefits and limitations.</p>
+  <p><a class="btn" href="task-carbon-dating.html">Open the task and criteria</a></p>
+</section>
+
+<nav class="pager" aria-label="Lesson pages"></nav>
+</main>
+
+<script src="unit.js"></script>
+<script>
+{
+  const FR = ['1', '½', '¼', '⅛', '1/16', '1/32', '1/64', '1/128', '1/256', '1/512', '1/1024'];
+  const fmt = v => v >= 100 ? Math.round(v).toLocaleString('en-GB') : v >= 1 ? (+v.toPrecision(3)).toString() : (+v.toPrecision(2)).toString();
+  const build = () => {
+    const s = Math.max(0, +document.getElementById('start').value || 0);
+    const hl = Math.max(0, +document.getElementById('hl').value || 0);
+    const u = document.getElementById('unit').value, tu = document.getElementById('tu').value;
+    const box = document.getElementById('rungs');
+    box.innerHTML = '';
+    for (let k = 0; k <= 6; k++) {
+      const v = s / Math.pow(2, k);
+      const row = document.createElement('div'); row.className = 'rung';
+      const t = document.createElement('span'); t.className = 't'; t.textContent = (+(k * hl).toPrecision(4)) + ' ' + tu;
+      const bar = document.createElement('span'); bar.className = 'bar'; bar.style.width = (100 / Math.pow(2, k)) + '%';
+      const val = document.createElement('span'); val.className = 'v'; val.textContent = fmt(v);
+      const f = document.createElement('span'); f.className = 'frac'; f.textContent = FR[k];
+      val.appendChild(f);
+      row.append(t, bar, val);
+      box.appendChild(row);
+    }
+    const n = document.createElement('p'); n.className = 'hint'; n.style.margin = '.4rem 0 0';
+    n.textContent = 'Values in ' + u + '. Each row is one more half-life.';
+    box.appendChild(n);
+  };
+  document.querySelectorAll('#ladder input, #ladder select').forEach(e => e.addEventListener('input', build));
+  build();
+}
+</script>
+</body>
+</html>

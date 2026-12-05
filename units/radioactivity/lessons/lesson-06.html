@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 Half-Life</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+.dice{background:#fff;border-radius:10px;padding:1rem;color:var(--ink);margin-top:1.2rem}
+.dice h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.dice .hint{font-size:.85rem;color:var(--muted);margin:0 0 .5rem}
+.dicewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.grid i{aspect-ratio:1;border-radius:3px;background:#e9b949;transition:background .25s}
+.grid i.d{background:#17324f}
+.grid i.new{background:#c0392b}
+.readout{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 0;font-size:.9rem}
+.readout b{font-size:1.3rem;color:var(--navy);font-variant-numeric:tabular-nums;margin-right:.2rem}
+.key{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.reader input[type=range]{width:100%;accent-color:var(--teal);min-height:44px}
+.reader .val{font-size:1.1rem}
+@media (max-width:700px){.dicewrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="lesson-06">
+<main>
+
+<section class="cover">
+  <p class="kicker">Lesson 6 · Half-life</p>
+  <h1>Random decay and half-life</h1>
+  <div class="goals">
+    <strong>By the end of this lesson you should be able to:</strong>
+    <ul>
+      <li>Explain that each decay is random, but a large sample follows a pattern</li>
+      <li>Define half-life with examples</li>
+      <li>Determine the half-life of a radioisotope from a decay graph <span class="as">AS 6</span></li>
+    </ul>
+  </div>
+
+  <div class="dice" id="dice">
+    <h2>Modelling decay with dice</h2>
+    <p class="hint">Each die is an unstable nucleus. On every roll it has a 1 in 6 chance of decaying. Decayed dice are removed.</p>
+    <div class="dicewrap">
+      <div>
+        <div class="grid" id="grid" aria-hidden="true"></div>
+        <div class="key"><span style="--c:#e9b949">not yet decayed</span><span style="--c:#c0392b">decayed this roll</span><span style="--c:#17324f">decayed earlier</span></div>
+        <div class="ctrls">
+          <button class="btn" type="button" id="roll">Roll</button>
+          <button class="btn" type="button" id="roll10">Roll 10 times</button>
+          <button class="btn ghost" type="button" id="reset">New set of dice</button>
+        </div>
+      </div>
+      <div>
+        <div class="fig"><svg id="diceSvg" viewBox="0 0 420 280" role="img" aria-label="Graph of the number of dice left after each roll"></svg></div>
+        <div class="readout" aria-live="polite"><span><b id="rolls">0</b>rolls</span><span><b id="left">200</b>dice left</span><span><b id="gone">0</b>decayed last roll</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. Random, but predictable</h2>
+  <p>You cannot predict which die will come up next, and you cannot predict when a particular nucleus will decay. Radioactive decay is <strong>random</strong>.</p>
+  <p>But each nucleus has a fixed chance of decaying in the next second. With millions of nuclei, the same fraction decays in each equal time interval. That gives a smooth, predictable curve, just like the dice graph above.</p>
+  <div class="keyword"><b>Try it:</b> roll a new set of dice several times. The individual dice change every time, but it always takes about 4 rolls for half of them to go.</div>
+</section>
+
+<section class="topic" id="s2">
+  <h2>2. Half-life</h2>
+  <div class="keybox">
+    <strong>Half-life</strong> is the time it takes for:
+    <ul>
+      <li>the number of radioactive nuclei in a sample to halve, or</li>
+      <li>the activity (decays per second) of a sample to halve, or</li>
+      <li>the count rate measured from a sample to halve.</li>
+    </ul>
+  </div>
+  <p>The half-life is the same whatever amount you start with. Each isotope has its own half-life: from fractions of a second for polonium-215 to 4.5 billion years for uranium-238.</p>
+  <p>Activity is measured in <strong>becquerels</strong> (Bq): 1 Bq is one decay per second. A detector records a <strong>count rate</strong>, which is lower because it does not catch every emission.</p>
+</section>
+
+<section class="topic" id="s3">
+  <h2>3. Reading half-life from a graph</h2>
+  <div class="split">
+    <div class="fig"><svg id="hlSvg" viewBox="0 0 420 300" role="img" aria-label="Activity of a source against time, falling from 400 counts per second"></svg></div>
+    <div class="reader">
+      <ol>
+        <li>Read the starting activity: 400 counts per second.</li>
+        <li>Halve it: 200 counts per second.</li>
+        <li>Go across to the curve, then down to the time axis.</li>
+      </ol>
+      <label for="tSlide">Move the time line</label>
+      <input type="range" id="tSlide" min="0" max="75" step="0.5" value="0">
+      <p class="val" aria-live="polite">At <b id="tVal">0</b> hours the activity is <b id="aVal">400</b> counts per second.</p>
+      <details class="ans"><summary>What is the half-life?</summary><div>15 hours. It also takes 15 hours to fall from 200 to 100, and another 15 hours from 100 to 50: the half-life does not change.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="check">
+  <h2>4. Check your understanding</h2>
+
+  <div class="question" data-answer="b">
+    <p><span class="qnum">1</span>Which statement about radioactive decay is true?</p>
+    <div class="opts">
+      <label><input type="radio" name="q1" value="a"> We can predict when each nucleus will decay</label>
+      <label><input type="radio" name="q1" value="b"> We cannot predict when one nucleus will decay, but we can predict how long half a large sample takes</label>
+      <label><input type="radio" name="q1" value="c"> Heating a source makes it decay faster</label>
+      <label><input type="radio" name="q1" value="d"> A sample with more nuclei has a longer half-life</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Decay is random for one nucleus but follows a reliable pattern for many.</p>
+  </div>
+
+  <div class="question" data-answer="c">
+    <p><span class="qnum">2</span>A source has an activity of 800 Bq. Two hours later it is 400 Bq. What will it be after another two hours?</p>
+    <div class="opts">
+      <label><input type="radio" name="q2" value="a"> 0 Bq</label>
+      <label><input type="radio" name="q2" value="b"> 100 Bq</label>
+      <label><input type="radio" name="q2" value="c"> 200 Bq</label>
+      <label><input type="radio" name="q2" value="d"> 300 Bq</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>The half-life is 2 hours, so it halves again: 400 → 200 Bq.</p>
+  </div>
+
+  <div class="question" data-answer="a">
+    <p><span class="qnum">3</span>True or false: the activity of a source drops to one-sixteenth of its starting value after four half-lives.</p>
+    <div class="opts">
+      <label><input type="radio" name="q3" value="a"> True</label>
+      <label><input type="radio" name="q3" value="b"> False</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>½ × ½ × ½ × ½ = 1/16.</p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Lesson pages"></nav>
+</main>
+
+<script src="unit.js"></script>
+<script>
+{
+  // Dice model
+  const N = 200;
+  let dice, history, seed = Date.now() % 2147483646 + 1;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const grid = document.getElementById('grid');
+  const gsvg = document.getElementById('diceSvg');
+  const GW = 420, GH = 280, gl = 44, gr = 12, gt = 12, gb = 40, MAXR = 20;
+  const gx = r => gl + r / MAXR * (GW - gl - gr);
+  const gy = v => gt + (1 - v / N) * (GH - gt - gb);
+  const reset = () => {
+    dice = Array(N).fill(0); history = [N];
+    grid.innerHTML = '<i></i>'.repeat(N);
+    render();
+  };
+  const roll = () => {
+    if (history.length > MAXR) return;
+    let gone = 0;
+    dice = dice.map(d => d === 0 ? (rnd() < 1 / 6 ? (gone++, 2) : 0) : 1);
+    history.push(dice.filter(d => d === 0).length);
+    render(gone);
+    dice = dice.map(d => d === 2 ? 1 : d);
+  };
+  const render = (gone = 0) => {
+    [...grid.children].forEach((el, k) => { el.className = dice[k] === 2 ? 'new' : dice[k] === 1 ? 'd' : ''; });
+    let h = '<g stroke="#e3e9ef">';
+    for (let v = 0; v <= N; v += 50) h += '<line x1="' + gl + '" x2="' + (GW - gr) + '" y1="' + gy(v) + '" y2="' + gy(v) + '"/>';
+    h += '</g><g font-size="12" fill="#5b6b78" text-anchor="end">';
+    for (let v = 0; v <= N; v += 50) h += '<text x="' + (gl - 6) + '" y="' + (gy(v) + 4) + '">' + v + '</text>';
+    h += '</g><g font-size="12" fill="#5b6b78" text-anchor="middle">';
+    for (let r = 0; r <= MAXR; r += 4) h += '<text x="' + gx(r) + '" y="' + (GH - gb + 16) + '">' + r + '</text>';
+    h += '<text x="' + ((gl + GW) / 2) + '" y="' + (GH - 6) + '">Number of rolls</text></g>';
+    h += '<line x1="' + gl + '" x2="' + (GW - gr) + '" y1="' + gy(N / 2) + '" y2="' + gy(N / 2) + '" stroke="#d98324" stroke-dasharray="5 4"/><text x="' + (GW - gr) + '" y="' + (gy(N / 2) - 6) + '" font-size="12" text-anchor="end" fill="#a85f12">half the dice</text>';
+    // expected curve
+    let d = '';
+    for (let r = 0; r <= MAXR; r += 0.25) d += (r ? 'L' : 'M') + gx(r).toFixed(1) + ' ' + gy(N * Math.pow(5 / 6, r)).toFixed(1);
+    h += '<path d="' + d + '" fill="none" stroke="#b9c6d3" stroke-width="2"/>';
+    h += '<polyline points="' + history.map((v, r) => gx(r).toFixed(1) + ',' + gy(v).toFixed(1)).join(' ') + '" fill="none" stroke="#0e7c86" stroke-width="3"/>';
+    h += history.map((v, r) => '<circle cx="' + gx(r).toFixed(1) + '" cy="' + gy(v).toFixed(1) + '" r="4" fill="#0e7c86"/>').join('');
+    h += '<text x="' + (gl + 8) + '" y="' + (GH - gb - 8) + '" font-size="12" fill="#5b6b78">grey curve: expected pattern</text>';
+    gsvg.innerHTML = h;
+    document.getElementById('rolls').textContent = history.length - 1;
+    document.getElementById('left').textContent = history[history.length - 1];
+    document.getElementById('gone').textContent = gone;
+    document.getElementById('roll').disabled = document.getElementById('roll10').disabled = history.length > MAXR;
+  };
+  document.getElementById('roll').addEventListener('click', roll);
+  document.getElementById('roll10').addEventListener('click', () => { for (let k = 0; k < 10; k++) roll(); });
+  document.getElementById('reset').addEventListener('click', reset);
+  reset(); roll(); roll(); roll();
+
+  // Half-life graph reader
+  const hs = document.getElementById('hlSvg');
+  const W = 420, H = 300, l = 50, r = 14, t = 14, b = 44, TMAX = 75, A0 = 400, HL = 15;
+  const X = s => l + s / TMAX * (W - l - r), Y = a => t + (1 - a / 400) * (H - t - b);
+  const A = s => A0 * Math.pow(0.5, s / HL);
+  const drawHL = s => {
+    let h = '<g stroke="#e3e9ef">';
+    for (let a = 0; a <= 400; a += 50) h += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(a) + '" y2="' + Y(a) + '"/>';
+    for (let q = 0; q <= TMAX; q += 15) h += '<line y1="' + t + '" y2="' + (H - b) + '" x1="' + X(q) + '" x2="' + X(q) + '"/>';
+    h += '</g><g font-size="12" fill="#5b6b78" text-anchor="end">';
+    for (let a = 0; a <= 400; a += 100) h += '<text x="' + (l - 6) + '" y="' + (Y(a) + 4) + '">' + a + '</text>';
+    h += '<text transform="translate(14 ' + ((t + H - b) / 2) + ') rotate(-90)" text-anchor="middle">Count rate (counts/s)</text></g><g font-size="12" fill="#5b6b78" text-anchor="middle">';
+    for (let q = 0; q <= TMAX; q += 15) h += '<text x="' + X(q) + '" y="' + (H - b + 16) + '">' + q + '</text>';
+    h += '<text x="' + ((l + W) / 2) + '" y="' + (H - 6) + '">Time (hours)</text></g>';
+    let d = '';
+    for (let q = 0; q <= TMAX; q += 0.5) d += (q ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(A(q)).toFixed(1);
+    h += '<path d="' + d + '" fill="none" stroke="#173a5e" stroke-width="3"/>';
+    const a = A(s);
+    h += '<line x1="' + X(s) + '" x2="' + X(s) + '" y1="' + (H - b) + '" y2="' + Y(a) + '" stroke="#d98324" stroke-width="2" stroke-dasharray="5 4"/>';
+    h += '<line x1="' + l + '" x2="' + X(s) + '" y1="' + Y(a) + '" y2="' + Y(a) + '" stroke="#d98324" stroke-width="2" stroke-dasharray="5 4"/>';
+    h += '<circle cx="' + X(s) + '" cy="' + Y(a) + '" r="6" fill="#d98324"/>';
+    hs.innerHTML = h;
+    document.getElementById('tVal').textContent = s;
+    document.getElementById('aVal').textContent = Math.round(a);
+  };
+  const sl = document.getElementById('tSlide');
+  sl.addEventListener('input', () => drawHL(+sl.value));
+  drawHL(0);
+}
+</script>
+</body>
+</html>

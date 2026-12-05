@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8 Radioactivity At Work</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+.chooser{background:#fff;border-radius:10px;padding:1rem;color:var(--ink);margin-top:1.2rem}
+.chooser h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.chooser .hint{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+.cwrap{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:1rem}
+.jobs{display:grid;gap:.35rem;align-content:start}
+.jobs button{text-align:left;background:var(--soft-grey);border:1px solid var(--border);border-radius:8px;padding:.55rem .7rem;font-size:.92rem;cursor:pointer;min-height:44px;color:var(--ink)}
+.jobs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.jobs button.done::after{content:" ✓";color:var(--good);font-weight:700}
+.jobs button[aria-pressed=true].done::after{color:#9fe0b3}
+.panel{background:var(--soft-blue);border:1px solid #c7ddef;border-radius:8px;padding:.8rem 1rem}
+.panel h3{margin:0 0 .3rem;color:var(--navy);font-size:1.05rem}
+.panel .q{font-size:.88rem;color:var(--muted);margin:.7rem 0 .3rem}
+.panel .seg{background:#fff}
+.verdict{margin-top:.7rem;font-size:.95rem}
+.verdict b{color:var(--navy)}
+.energy{display:grid;gap:.5rem;margin:.6rem 0}
+.energy div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.6rem;align-items:center;font-size:.92rem}
+.energy span.b{height:22px;border-radius:4px}
+@media (max-width:680px){.cwrap{grid-template-columns:minmax(0,1fr)}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-page="lesson-08">
+<main>
+
+<section class="cover">
+  <p class="kicker">Lesson 8 · Radioactivity at work</p>
+  <h1>Radioactivity at work</h1>
+  <div class="goals">
+    <strong>By the end of this lesson you should be able to:</strong>
+    <ul>
+      <li>Describe uses of radioisotopes in medicine, industry and power generation <span class="as">AS 7</span></li>
+      <li>Choose a suitable isotope for a job using its radiation type, half-life and state <span class="as">AS 4, 6</span></li>
+      <li>Compare the energy released by nuclear and chemical processes</li>
+    </ul>
+  </div>
+
+  <div class="chooser" id="chooser">
+    <h2>Pick the right source for the job</h2>
+    <p class="hint">Choose a job, decide what kind of source it needs, then check.</p>
+    <div class="cwrap">
+      <div class="jobs" id="jobs" role="group" aria-label="Jobs"></div>
+      <div class="panel" aria-live="polite">
+        <h3 id="jobT"></h3>
+        <p id="jobD" style="margin:0"></p>
+        <p class="q">Which radiation?</p>
+        <div class="seg" role="group" aria-label="Radiation" id="segR">
+          <button type="button" data-v="a">Alpha</button><button type="button" data-v="b">Beta</button><button type="button" data-v="g">Gamma</button>
+        </div>
+        <p class="q">How long a half-life?</p>
+        <div class="seg" role="group" aria-label="Half-life" id="segH">
+          <button type="button" data-v="s">Hours to days</button><button type="button" data-v="l">Years or longer</button>
+        </div>
+        <div class="ctrls"><button class="btn" type="button" id="chk">Check</button></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. How to choose a source</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Ask</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>What type of radiation?</td><td>It must reach the detector or the target. Inside the body, a tracer must give out gamma so it can be detected outside, and it should not ionise strongly.</td></tr>
+        <tr><td>How long a half-life?</td><td>Long enough to do the job, short enough not to stay dangerous. Tracers need hours; equipment that runs for years needs years.</td></tr>
+        <tr><td>Solid, liquid or gas?</td><td>A tracer has to mix with what it follows. A source in a machine should be a sealed solid.</td></tr>
+        <tr><td>Is it safe?</td><td>Consider the dose to people, how it is stored and how it will be disposed of.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="topic" id="s2">
+  <h2>2. Medicine</h2>
+  <ul>
+    <li><strong>Tracers.</strong> Technetium-99m (gamma, half-life 6 hours) is injected and collects in the organ being studied. A gamma camera outside the body makes an image. It is the most widely used medical radioisotope.</li>
+    <li><strong>Radiotherapy from outside.</strong> Beams of gamma rays or X-rays are aimed at a tumour from several directions, so the tumour gets a high dose and healthy tissue a lower one.</li>
+    <li><strong>Radiotherapy from inside.</strong> Iodine-131 (beta and gamma, half-life 8 days) is swallowed and collects in the thyroid, where its beta particles kill cancer cells.</li>
+    <li><strong>Sterilising equipment.</strong> Gamma rays from cobalt-60 kill bacteria on syringes and dressings already sealed in their packets. The equipment does not become radioactive.</li>
+  </ul>
+</section>
+
+<section class="topic" id="s3">
+  <h2>3. Industry</h2>
+  <ul>
+    <li><strong>Smoke detectors</strong> use americium-241 (alpha, half-life 432 years).</li>
+    <li><strong>Thickness gauges</strong> for paper, plastic and foil use beta sources such as strontium-90.</li>
+    <li><strong>Leak detection.</strong> A short-lived gamma tracer is added to a buried pipe. A detector walked along the surface finds where the count rises.</li>
+    <li><strong>Food irradiation.</strong> Gamma rays kill bacteria and slow the ripening of food.</li>
+  </ul>
+</section>
+
+<section class="topic" id="s4">
+  <h2>4. Power generation</h2>
+  <h3 style="margin-top:0">Fission</h3>
+  <p>A slow neutron is absorbed by a uranium-235 nucleus, which splits into two smaller nuclei and releases 2 or 3 more neutrons and a large amount of energy. Those neutrons can split more nuclei: a <strong>chain reaction</strong>. In a reactor, control rods absorb neutrons so that on average exactly one goes on to cause another fission. The energy heats water to make steam that turns turbines.</p>
+  <div class="energy" aria-label="Energy from one kilogram of fuel">
+    <div><span>1 kg of coal</span><span class="b" style="background:#5b6b78;width:2px"></span></div>
+    <div><span>1 kg of uranium-235</span><span class="b" style="background:#d98324;width:100%"></span></div>
+  </div>
+  <p>Fully fissioning 1 kg of uranium-235 releases about 3 million times more energy than burning 1 kg of coal, with no carbon dioxide. The waste products are radioactive and some have half-lives of thousands of years, so they must be stored safely for a very long time.</p>
+  <h3>Fusion</h3>
+  <p>Two light nuclei, such as hydrogen isotopes, join to make a heavier one and release energy. This powers the Sun. On Earth it needs temperatures above 100 million °C, so the fuel is held by magnetic fields. Experimental reactors such as <a href="https://www.businesstoday.in/science/story/nuclear-fusion-milestone-germanys-wendelstein-7-x-fusion-reactor-achieves-43-second-plasma-run-sets-new-triple-product-record-479490-2025-06-08" target="_blank" rel="noopener">Wendelstein 7-X</a> are getting closer, but no fusion plant yet produces electricity for the grid.</p>
+  <div class="keyword"><b>Discuss:</b> Is nuclear power the answer to our sustainable energy needs? Use evidence about energy, carbon emissions, waste, safety and cost.</div>
+</section>
+
+<section class="topic" id="task">
+  <h2>5. Summative task: choosing a radioactive source</h2>
+  <p>Evaluate the properties of radioactive sources and make justified choices for nine real scenarios. Justify every choice using state of matter, penetration and charge, half-life, and safety.</p>
+  <p><a class="btn" href="https://pwilliamson-physics.github.io/Grade10/units/radioactivity/uses_of_radioactive_sources.html" target="_blank" rel="noopener">Open the summative task</a></p>
+</section>
+
+<nav class="pager" aria-label="Lesson pages"></nav>
+</main>
+
+<script src="unit.js"></script>
+<script>
+{
+  const JOBS = [
+    {t: 'Medical tracer', d: 'Doctors want an image of how well a patient\'s kidneys are working, using a camera outside the body.', r: 'g', h: 's', a: 'Technetium-99m: gamma, half-life 6 hours. Gamma escapes the body to reach the camera and ionises weakly; it is almost gone within a couple of days.'},
+    {t: 'Smoke detector', d: 'A source must ionise the air inside a small plastic detector for 10 years without escaping the case.', r: 'a', h: 'l', a: 'Americium-241: alpha, half-life 432 years. Alpha strongly ionises air but cannot get out of the case, and the source lasts far longer than the detector.'},
+    {t: 'Paper thickness', d: 'A factory needs to keep paper the same thickness as it comes off the rollers, all day every day.', r: 'b', h: 'l', a: 'Strontium-90: beta, half-life 29 years. Paper absorbs some beta, so the count changes with thickness. Alpha would be stopped and gamma would pass straight through.'},
+    {t: 'Sterilising syringes', d: 'Syringes must be made free of bacteria after they are sealed in plastic packets.', r: 'g', h: 'l', a: 'Cobalt-60: gamma, half-life 5.3 years. Gamma passes through the packaging to kill bacteria; the source lasts years in the steriliser.'},
+    {t: 'Thyroid cancer', d: 'A patient swallows a source that collects in the thyroid gland and destroys the cancer cells there.', r: 'b', h: 's', a: 'Iodine-131: beta (and gamma), half-life 8 days. The thyroid takes up iodine; beta damages cells nearby; it decays away within a few weeks.'},
+    {t: 'Leaking pipe', d: 'Engineers need to find where a buried water pipe is leaking without digging up the road.', r: 'g', h: 's', a: 'A short-lived gamma tracer such as sodium-24 (half-life 15 hours). Gamma passes through soil to the detector; it decays quickly so the water supply is not contaminated for long.'}
+  ];
+  let cur = 0;
+  const pick = {r: null, h: null};
+  const jobs = document.getElementById('jobs');
+  JOBS.forEach((j, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = j.t;
+    b.addEventListener('click', () => show(k));
+    jobs.appendChild(b);
+  });
+  const seg = (id, key) => document.querySelectorAll('#' + id + ' button').forEach(b => b.addEventListener('click', () => {
+    pick[key] = b.dataset.v;
+    document.querySelectorAll('#' + id + ' button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  seg('segR', 'r'); seg('segH', 'h');
+  const show = k => {
+    cur = k; pick.r = pick.h = null;
+    jobs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+    document.querySelectorAll('#segR button, #segH button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    document.getElementById('jobT').textContent = JOBS[k].t;
+    document.getElementById('jobD').textContent = JOBS[k].d;
+    document.getElementById('verdict').textContent = '';
+  };
+  document.getElementById('chk').addEventListener('click', () => {
+    const v = document.getElementById('verdict'), j = JOBS[cur];
+    if (!pick.r || !pick.h) { v.textContent = 'Choose a radiation type and a half-life first.'; return; }
+    const okR = pick.r === j.r, okH = pick.h === j.h;
+    v.innerHTML = '';
+    const b = document.createElement('b');
+    b.textContent = okR && okH ? '✓ Good choice. ' : '✗ ' + (!okR ? 'Think again about the radiation type. ' : '') + (!okH ? 'Think again about the half-life. ' : '');
+    b.style.color = okR && okH ? 'var(--good)' : 'var(--bad)';
+    v.appendChild(b);
+    if (okR && okH) { v.appendChild(document.createTextNode(j.a)); jobs.children[cur].classList.add('done'); }
+  });
+  show(0);
+}
+</script>
+</body>
+</html>

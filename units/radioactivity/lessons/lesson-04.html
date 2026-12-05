@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 Decay Equations</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+.chain{background:#fff;border-radius:10px;padding:1rem;color:var(--ink);margin-top:1.2rem}
+.chain h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.chain .hint{font-size:.85rem;color:var(--muted);margin:0 0 .5rem}
+.chainwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem;align-items:start}
+.stepcard{background:var(--soft-blue);border:1px solid #c7ddef;border-radius:8px;padding:.8rem 1rem}
+.stepcard .n{font-size:.85rem;color:var(--muted)}
+.stepcard .eq{font-size:.95rem;margin:.5rem 0;gap:.2rem .35rem;padding:.5rem .6rem}
+.stepcard p{margin:.3rem 0;font-size:.95rem}
+.gen{display:grid;gap:.8rem}
+.gen > div{border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem}
+.gen h3{margin:0 0 .2rem!important}
+@media (max-width:700px){.chainwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="lesson-04">
+<main>
+
+<section class="cover">
+  <p class="kicker">Lesson 4 · Alpha, beta and gamma radiation</p>
+  <h1>Decay equations and decay chains</h1>
+  <div class="goals">
+    <strong>By the end of this lesson you should be able to:</strong>
+    <ul>
+      <li>Use nuclide notation for alpha and beta particles <span class="as">AS 2</span></li>
+      <li>Construct nuclear decay equations for alpha, beta and gamma emission <span class="as">AS 5</span></li>
+      <li>Follow a decay chain and explain why it stops</li>
+    </ul>
+  </div>
+
+  <div class="chain" id="chain">
+    <h2>The uranium-235 decay chain</h2>
+    <p class="hint">Step through each decay. Alpha moves 2 left and 4 down; beta moves 1 right.</p>
+    <div class="chainwrap">
+      <div class="fig"><svg id="chainSvg" viewBox="0 0 520 420" role="img" aria-label="Graph of mass number against atomic number showing each decay in the uranium-235 chain"></svg></div>
+      <div>
+        <div class="stepcard" aria-live="polite">
+          <div class="n" id="stepN"></div>
+          <div class="eq" id="stepEq"></div>
+          <p id="stepTxt"></p>
+        </div>
+        <div class="ctrls">
+          <button class="btn ghost" type="button" id="prev">← Back</button>
+          <button class="btn" type="button" id="next">Next decay →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. Rules for decay equations</h2>
+  <p>A decay equation shows the parent nucleus on the left and the products on the right. Two things are conserved:</p>
+  <div class="keybox">
+    <ul>
+      <li>The <strong>mass numbers</strong> (top) add up to the same total on both sides.</li>
+      <li>The <strong>atomic numbers</strong> (bottom), which count charge, add up to the same total on both sides.</li>
+    </ul>
+  </div>
+  <p>The atomic number of the new (daughter) nucleus tells you which element it is. Use a periodic table to find its symbol.</p>
+  <div class="gen">
+    <div>
+      <h3>Alpha decay</h3>
+      <div class="eq"><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span><span class="op">→</span><span class="nuc"><span class="az"><span>A−4</span><span>Z−2</span></span>Y</span><span class="op">+</span><span class="nuc"><span class="az"><span>4</span><span>2</span></span>He</span></div>
+      <p>Example: <span class="nuc"><span class="az"><span>226</span><span>88</span></span>Ra</span> → <span class="nuc"><span class="az"><span>222</span><span>86</span></span>Rn</span> + <span class="nuc"><span class="az"><span>4</span><span>2</span></span>He</span>. Check: 226 = 222 + 4 and 88 = 86 + 2.</p>
+    </div>
+    <div>
+      <h3>Beta (beta-minus) decay</h3>
+      <div class="eq"><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span><span class="op">→</span><span class="nuc"><span class="az"><span>A</span><span>Z+1</span></span>Y</span><span class="op">+</span><span class="nuc"><span class="az"><span>0</span><span>−1</span></span>e</span><span class="op">+</span><span>ν̄</span></div>
+      <p>A neutron becomes a proton, so Z goes up by 1 and A stays the same. The antineutrino (ν̄) has no charge and almost no mass. Example: <span class="nuc"><span class="az"><span>14</span><span>6</span></span>C</span> → <span class="nuc"><span class="az"><span>14</span><span>7</span></span>N</span> + <span class="nuc"><span class="az"><span>0</span><span>−1</span></span>e</span> + ν̄.</p>
+    </div>
+    <div>
+      <h3>Gamma emission</h3>
+      <div class="eq"><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X*</span><span class="op">→</span><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span><span class="op">+</span><span>γ</span></div>
+      <p>The star marks a nucleus with extra energy. A and Z do not change; the nucleus only loses energy. Example: technetium-99m, used in hospitals, gives out gamma to become technetium-99.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="s2">
+  <h2>2. Practise in the workbook</h2>
+  <p>Work through the decay equations workbook. It checks your answers as you go and saves your progress.</p>
+  <p><a class="btn" href="../decay_equations.html" target="_blank" rel="noopener">Open the decay equations workbook</a></p>
+</section>
+
+<section class="topic" id="s3">
+  <h2>3. Decay chains</h2>
+  <p>Very heavy nuclei often decay to a daughter that is also unstable. That daughter decays, and so on, until a stable nucleus is reached. This is a <strong>decay chain</strong>.</p>
+  <p>The uranium-235 chain above takes 11 steps to reach stable lead-207. Uranium-238 has a separate chain of 14 steps that ends at lead-206. One step in the uranium-238 chain produces radon-222, a gas that seeps out of rocks. You will meet it again in Lesson 5.</p>
+  <div class="keyword"><b>Notice:</b> the half-lives in a chain vary hugely, from 704 million years for uranium-235 to under 2 milliseconds for polonium-215.</div>
+</section>
+
+<section class="topic" id="check">
+  <h2>4. Check your understanding</h2>
+
+  <div class="question" data-answer="b">
+    <p><span class="qnum">1</span>Polonium-210 (Z = 84) decays by alpha emission. What is the daughter nucleus?</p>
+    <div class="opts">
+      <label><input type="radio" name="q1" value="a"> <span class="nuc"><span class="az"><span>210</span><span>85</span></span>At</span></label>
+      <label><input type="radio" name="q1" value="b"> <span class="nuc"><span class="az"><span>206</span><span>82</span></span>Pb</span></label>
+      <label><input type="radio" name="q1" value="c"> <span class="nuc"><span class="az"><span>206</span><span>84</span></span>Po</span></label>
+      <label><input type="radio" name="q1" value="d"> <span class="nuc"><span class="az"><span>208</span><span>82</span></span>Pb</span></label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>A: 210 − 4 = 206. Z: 84 − 2 = 82, which is lead.</p>
+  </div>
+
+  <div class="question" data-answer="a">
+    <p><span class="qnum">2</span>Strontium-90 (Z = 38) decays by beta emission. What is the daughter nucleus?</p>
+    <div class="opts">
+      <label><input type="radio" name="q2" value="a"> <span class="nuc"><span class="az"><span>90</span><span>39</span></span>Y</span></label>
+      <label><input type="radio" name="q2" value="b"> <span class="nuc"><span class="az"><span>90</span><span>37</span></span>Rb</span></label>
+      <label><input type="radio" name="q2" value="c"> <span class="nuc"><span class="az"><span>89</span><span>38</span></span>Sr</span></label>
+      <label><input type="radio" name="q2" value="d"> <span class="nuc"><span class="az"><span>86</span><span>36</span></span>Kr</span></label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>A stays 90. Z goes up by 1 to 39, which is yttrium.</p>
+  </div>
+
+  <div class="question" data-answer="c">
+    <p><span class="qnum">3</span>In which decay do both the mass number and the atomic number stay the same?</p>
+    <div class="opts">
+      <label><input type="radio" name="q3" value="a"> Alpha</label>
+      <label><input type="radio" name="q3" value="b"> Beta</label>
+      <label><input type="radio" name="q3" value="c"> Gamma</label>
+      <label><input type="radio" name="q3" value="d"> None of them</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Gamma is energy only. The nucleus keeps all its protons and neutrons.</p>
+  </div>
+
+  <div class="question" data-answer="d">
+    <p><span class="qnum">4</span>A nucleus undergoes one alpha decay then two beta decays. What happens to its atomic number overall?</p>
+    <div class="opts">
+      <label><input type="radio" name="q4" value="a"> Goes down by 4</label>
+      <label><input type="radio" name="q4" value="b"> Goes down by 2</label>
+      <label><input type="radio" name="q4" value="c"> Goes up by 2</label>
+      <label><input type="radio" name="q4" value="d"> Stays the same</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>−2 + 1 + 1 = 0. It is the same element again, but an isotope with 4 less mass.</p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Lesson pages"></nav>
+</main>
+
+<script src="unit.js"></script>
+<script>
+{
+  const SYM = {80:'Hg',81:'Tl',82:'Pb',83:'Bi',84:'Po',85:'At',86:'Rn',87:'Fr',88:'Ra',89:'Ac',90:'Th',91:'Pa',92:'U',93:'Np'};
+  const NAME = {81:'thallium',82:'lead',83:'bismuth',84:'polonium',86:'radon',88:'radium',89:'actinium',90:'thorium',91:'protactinium',92:'uranium'};
+  // [A, Z, half-life of this nucleus, decay type it undergoes]
+  const CH = [[235,92,'704 million years','a'],[231,90,'25.5 hours','b'],[231,91,'32 800 years','a'],[227,89,'21.8 years','b'],[227,90,'18.7 days','a'],
+              [223,88,'11.4 days','a'],[219,86,'4.0 seconds','a'],[215,84,'1.8 milliseconds','a'],[211,82,'36 minutes','b'],[211,83,'2.1 minutes','a'],
+              [207,81,'4.8 minutes','b'],[207,82,'stable','']];
+  const svg = document.getElementById('chainSvg');
+  const Z0 = 80, Z1 = 93, A0 = 205, A1 = 237;
+  const L = 52, T = 14, W = 500, H = 380;
+  const x = z => L + (z - Z0) / (Z1 - Z0) * (W - L);
+  const y = a => T + (A1 - a) / (A1 - A0) * (H - T);
+  let step = 0;
+  const nuc = (a, z) => '<span class="nuc"><span class="az"><span>' + a + '</span><span>' + z + '</span></span>' + SYM[z] + '</span>';
+  const draw = () => {
+    let h = '<g stroke="#e3e9ef">';
+    for (let z = Z0; z <= Z1; z++) h += '<line x1="' + x(z) + '" y1="' + T + '" x2="' + x(z) + '" y2="' + H + '"/>';
+    for (let a = 207; a <= 235; a += 4) h += '<line x1="' + L + '" y1="' + y(a) + '" x2="' + W + '" y2="' + y(a) + '"/>';
+    h += '</g><g font-size="12" fill="#5b6b78" text-anchor="middle">';
+    for (let z = Z0 + 1; z <= Z1; z += 1) h += '<text x="' + x(z) + '" y="' + (H + 16) + '">' + z + '</text>';
+    h += '<text x="' + ((L + W) / 2) + '" y="' + (H + 34) + '">Atomic number, Z</text></g><g font-size="12" fill="#5b6b78" text-anchor="end">';
+    for (let a = 207; a <= 235; a += 4) h += '<text x="' + (L - 6) + '" y="' + (y(a) + 4) + '">' + a + '</text>';
+    h += '<text transform="translate(12 ' + ((T + H) / 2) + ') rotate(-90)" text-anchor="middle">Mass number, A</text></g>';
+    for (let k = 0; k < step; k++) {
+      const [a, z, , t] = CH[k], [a2, z2] = CH[k + 1];
+      h += '<line x1="' + x(z) + '" y1="' + y(a) + '" x2="' + x(z2) + '" y2="' + y(a2) + '" stroke="' + (t === 'a' ? '#c0392b' : '#0e7c86') + '" stroke-width="3" marker-end="url(#ar' + t + ')"/>';
+    }
+    h += '<defs><marker id="ara" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="arb" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker></defs>';
+    for (let k = 0; k <= step; k++) {
+      const [a, z] = CH[k], cur = k === step;
+      h += '<circle cx="' + x(z) + '" cy="' + y(a) + '" r="' + (cur ? 13 : 9) + '" fill="' + (cur ? '#d98324' : '#173a5e') + '"/>';
+      const lx = x(z) + (z >= 91 ? -18 : 18), anchor = z >= 91 ? 'end' : 'start';
+      h += '<text x="' + lx + '" y="' + (y(a) + 4) + '" font-size="' + (cur ? 14 : 12) + '" font-weight="' + (cur ? 700 : 400) + '" fill="#1f2933" text-anchor="' + anchor + '" paint-order="stroke" stroke="#fff" stroke-width="4">' + SYM[z] + '-' + a + '</text>';
+    }
+    svg.innerHTML = h;
+    const [a, z, hl, t] = CH[step];
+    document.getElementById('stepN').textContent = step < 11 ? 'Decay ' + (step + 1) + ' of 11' : 'End of the chain';
+    const eq = document.getElementById('stepEq'), tx = document.getElementById('stepTxt');
+    if (t) {
+      const [a2, z2] = CH[step + 1];
+      eq.innerHTML = nuc(a, z) + '<span class="op">→</span>' + nuc(a2, z2) + '<span class="op">+</span>' +
+        (t === 'a' ? '<span class="nuc"><span class="az"><span>4</span><span>2</span></span>He</span>' : '<span class="nuc"><span class="az"><span>0</span><span>−1</span></span>e</span><span class="op">+</span>ν̄');
+      tx.textContent = SYM[z] + '-' + a + ' (half-life ' + hl + ') decays by ' + (t === 'a' ? 'alpha emission: A falls by 4 and Z falls by 2.' : 'beta emission: Z rises by 1 and A stays the same.');
+    } else {
+      eq.innerHTML = nuc(a, z);
+      tx.textContent = 'Lead-207 is stable, so the chain ends here: 7 alpha decays and 4 beta decays in total.';
+    }
+    document.getElementById('prev').disabled = step === 0;
+    document.getElementById('next').disabled = step === CH.length - 1;
+  };
+  document.getElementById('next').addEventListener('click', () => { if (step < CH.length - 1) { step++; draw(); } });
+  document.getElementById('prev').addEventListener('click', () => { if (step > 0) { step--; draw(); } });
+  draw();
+}
+</script>
+</body>
+</html>

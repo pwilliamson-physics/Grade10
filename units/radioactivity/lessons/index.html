@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radioactivity Unit Overview</title>
+<link rel="stylesheet" href="unit.css">
+<style>
+.route{display:grid;gap:1rem}
+.part{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem;align-items:start;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem}
+.part h2{margin:0;font-size:1.1rem;color:var(--navy)}
+.part .as{font-size:.8rem;color:var(--muted)}
+.lessons{display:grid;gap:.5rem}
+.lessons a{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.6rem;align-items:center;text-decoration:none;color:var(--ink);background:var(--soft-grey);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;min-height:44px}
+.lessons a:hover,.lessons a:focus-visible{border-color:var(--teal)}
+.lessons .n{font-weight:800;color:var(--teal-dark);font-size:1.2rem;text-align:center}
+.lessons small{display:block;color:var(--muted)}
+.tag{display:inline-block;background:var(--soft-amber);color:#a85f12;border-radius:4px;font-size:.78rem;padding:0 .4rem;margin-left:.3rem;font-weight:600}
+@media (max-width:640px){.part{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="index">
+<main>
+
+<section class="cover">
+  <p class="kicker">Grade 10 Physics</p>
+  <h1>Radioactivity</h1>
+  <div class="goals">
+    <strong>Big idea</strong>
+    <p style="margin:.3rem 0 0">Changing the form and structure of a nucleus brings new technologies and challenges for humanity. Use the <strong>Glossary</strong> button at the top of any page for key words in English, Chinese, German, Korean or Spanish.</p>
+  </div>
+</section>
+
+<div class="route">
+  <section class="part">
+    <div><h2>How the atom model has changed</h2><span class="as">AS 1 to 3</span></div>
+    <div class="lessons">
+      <a href="lesson-01.html"><span class="n">1</span><span>The changing atom: from Boyle to Thomson<small>Timeline, Dalton, Mendeleev, the electron</small></span></a>
+      <a href="lesson-02.html"><span class="n">2</span><span>The nuclear atom <span class="tag">Formative task</span><small>Gold foil, protons, neutrons, nuclide notation, isotopes</small></span></a>
+    </div>
+  </section>
+  <section class="part">
+    <div><h2>Alpha, beta and gamma radiation</h2><span class="as">AS 2, 4, 5</span></div>
+    <div class="lessons">
+      <a href="lesson-03.html"><span class="n">3</span><span>Alpha, beta and gamma<small>Properties, ionisation, absorbers</small></span></a>
+      <a href="lesson-04.html"><span class="n">4</span><span>Decay equations and decay chains<small>Balancing equations, the U-235 chain</small></span></a>
+    </div>
+  </section>
+  <section class="part">
+    <div><h2>Background radiation</h2><span class="as">AS 4</span></div>
+    <div class="lessons">
+      <a href="lesson-05.html"><span class="n">5</span><span>Background radiation<small>Sources, dose, harm to cells, correcting counts</small></span></a>
+    </div>
+  </section>
+  <section class="part">
+    <div><h2>Half-life</h2><span class="as">AS 6, 7</span></div>
+    <div class="lessons">
+      <a href="lesson-06.html"><span class="n">6</span><span>Random decay and half-life<small>Dice model, reading half-life from a graph</small></span></a>
+      <a href="lesson-07.html"><span class="n">7</span><span>Half-life calculations and carbon dating <span class="tag">Formative task</span><small>Calculations, Chernobyl, carbon dating</small></span></a>
+    </div>
+  </section>
+  <section class="part">
+    <div><h2>Radioactivity at work</h2><span class="as">AS 4, 6, 7</span></div>
+    <div class="lessons">
+      <a href="lesson-08.html"><span class="n">8</span><span>Radioactivity at work <span class="tag">Summative task</span><small>Medicine, industry, fission and fusion, choosing a source</small></span></a>
+    </div>
+  </section>
+</div>
+
+<section class="topic" style="margin-top:1.6rem">
+  <h2>Assessments</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Task</th><th>Type</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td><a href="task-atomic-models.html">Thomson to the Rutherford atom</a></td><td>Formative</td><td>Lesson 2</td></tr>
+        <tr><td><a href="task-carbon-dating.html">Carbon dating magazine article</a></td><td>Formative</td><td>Lesson 7</td></tr>
+        <tr><td><a href="https://pwilliamson-physics.github.io/Grade10/units/radioactivity/uses_of_radioactive_sources.html" target="_blank" rel="noopener">Choosing a radioactive source</a></td><td>Summative</td><td>Lesson 8</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="topic">
+  <h2>Outcomes</h2>
+  <ol>
+    <li>Describe atomic structure in terms of electrons, neutrons and protons.</li>
+    <li>Represent an atom using nuclide notation.</li>
+    <li>Recognise, when given examples, isotopes of an element.</li>
+    <li>Describe the range in air, penetration and ionisation properties of alpha, beta and gamma.</li>
+    <li>Construct nuclear decay equations for alpha, beta and gamma emission.</li>
+    <li>Determine the half-life of a radioisotope from decay graphs.</li>
+    <li>Describe some uses of radioisotopes in industry, power generation and medicine.</li>
+  </ol>
+</section>
+</main>
+<script src="unit.js"></script>
+</body>
+</html>
