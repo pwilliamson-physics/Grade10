@@ -103,14 +103,14 @@
       <div class="keyword"><b>The trade-off:</b> the more strongly a radiation ionises, the faster it loses its energy, so the less far it travels. Alpha ionises most and penetrates least. Gamma ionises least and penetrates most.</div>
     </div>
     <figure>
-      <svg viewBox="0 0 260 200" role="img" aria-label="An alpha particle collides with an atom and knocks an electron out, leaving a positive ion">
+      <svg viewBox="0 0 310 200" style="width:100%;height:auto;display:block" role="img" aria-label="An alpha particle collides with an atom and knocks an electron out, leaving a positive ion">
         <circle cx="150" cy="100" r="62" fill="#eaf3fb" stroke="#b9c6d3" stroke-dasharray="4 4"/>
         <circle cx="150" cy="100" r="10" fill="#c0392b"/><text x="150" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>
         <circle cx="110" cy="60" r="6" fill="#173a5e"/><circle cx="196" cy="128" r="6" fill="#173a5e"/>
         <circle cx="22" cy="100" r="11" fill="#c0392b"/><text x="22" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">α</text>
         <path d="M36 100 L104 70" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
         <circle cx="236" cy="24" r="6" fill="#173a5e"/><path d="M116 56 L228 28" stroke="#173a5e" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/>
-        <text x="236" y="48" text-anchor="middle" font-size="12" fill="#1f2933">electron</text><text x="236" y="62" text-anchor="middle" font-size="12" fill="#1f2933">knocked out</text>
+        <text x="250" y="48" text-anchor="middle" font-size="12" fill="#1f2933">electron</text><text x="250" y="62" text-anchor="middle" font-size="12" fill="#1f2933">knocked out</text>
         <text x="150" y="188" text-anchor="middle" font-size="12" fill="#1f2933">atom left as a positive ion</text>
       </svg>
     </figure>
@@ -195,7 +195,6 @@
   </div>
 </section>
 
-<nav class="pager" aria-label="Lesson pages"></nav>
 </main>
 
 <script src="unit.js"></script>
@@ -217,7 +216,7 @@
       if (!on[k]) return;
       // where does it stop?
       let end = 630, faded = false;
-      if (k === 'a') end = on.paper ? X.paper.x : 150; // a few cm of air
+      if (k === 'a') end = on.paper ? X.paper.x : 300; // a few cm of air: further than the paper sits
       if (k === 'b') end = on.paper ? (on.al ? X.al.x : (on.pb ? X.pb.x : 630)) : (on.al ? X.al.x : (on.pb ? X.pb.x : 630));
       if (k === 'g') { faded = on.pb; end = 630; }
       const label = '<text x="80" y="' + (r.y - 12) + '" font-size="12" font-weight="700" fill="' + r.c + '">' + {a: 'α', b: 'β', g: 'γ'}[k] + '</text>';
@@ -228,6 +227,7 @@
       } else {
         h += label + '<line x1="70" y1="' + r.y + '" x2="' + end + '" y2="' + r.y + '" stroke="' + r.c + '" stroke-width="3" stroke-dasharray="' + (k === 'a' ? '10 6' : '6 6') + '"/>';
         if (end < 630) h += '<circle cx="' + end + '" cy="' + r.y + '" r="5" fill="' + r.c + '"/>';
+        if (k === 'a' && !on.paper) h += '<text x="' + end + '" y="' + (r.y - 12) + '" font-size="12" text-anchor="end" fill="' + r.c + '">absorbed by air after a few cm</text>';
       }
       if (k === 'a') out.push(on.paper ? 'Alpha is stopped by the paper.' : 'With no paper, alpha is still stopped by a few centimetres of air.');
       if (k === 'b') out.push(on.al ? 'Beta passes through paper but is stopped by the aluminium.' : on.pb ? 'Without aluminium, beta is stopped by the lead.' : 'With no aluminium or lead, beta travels up to a few metres in air.');

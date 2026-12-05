@@ -76,15 +76,11 @@ figure figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .fb.bad{color:var(--bad)}
 .why{font-size:.92rem;color:var(--ink);margin:.4rem 0 0}
 
-/* teacher slot and footer nav */
+/* teacher slot */
 .teacher{border:2px dashed var(--line);border-radius:12px;padding:1rem 1.4rem;margin-bottom:1.6rem;background:#fff}
 .teacher h2{font-size:1.1rem;color:var(--muted);margin:0 0 .3rem}
 .teacher p{margin:.2rem 0;color:var(--muted);font-size:.95rem}
 .teacher ul{margin:.4rem 0 0;padding-left:1.2rem}
-.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.pager a{display:block;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;text-decoration:none;color:var(--navy);flex:1 1 14rem}
-.pager a span{display:block;font-size:.8rem;color:var(--muted)}
-.pager a.next{text-align:right}
 
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
@@ -97,7 +93,7 @@ th{background:var(--soft-blue);color:var(--navy)}
   .topbar nav{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{.topbar,.pager,.teacher{display:none}body{background:#fff}section.topic{break-inside:avoid}}
+@media print{.topbar,.teacher,.gbtn{display:none}body{background:#fff}section.topic{break-inside:avoid}}
 
 /* glossary panel */
 .topbar .gbtn{background:var(--amber);color:#fff;border:0;border-radius:6px;padding:.3rem .8rem;font-size:.85rem;font-weight:700;cursor:pointer;min-height:32px}

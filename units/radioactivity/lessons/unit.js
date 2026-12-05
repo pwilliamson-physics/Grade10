@@ -33,9 +33,6 @@
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', 'Unit pages');
   const links = [PAGES[0]];
-  if (task) { const L = PAGES.find(p => p.id === task.back); links.push(Object.assign({}, L, {label: '← ' + L.short})); }
-  if (i > 1) links.push(Object.assign({}, PAGES[i - 1], {label: '← ' + PAGES[i - 1].short}));
-  if (i > 0 && i < PAGES.length - 1) links.push(Object.assign({}, PAGES[i + 1], {label: PAGES[i + 1].short + ' →'}));
   links.forEach(p => {
     const a = document.createElement('a');
     a.href = p.file;
@@ -125,22 +122,6 @@
       panel.querySelector('.x').focus();
     }).catch(() => { gbtn.textContent = 'Glossary unavailable'; });
   });
-
-  // Footer pager
-  const pager = document.querySelector('.pager');
-  if (pager && i >= 0) {
-    const mk = (p, cls, lead) => {
-      const a = document.createElement('a');
-      a.href = p.file;
-      a.className = cls;
-      const s = document.createElement('span');
-      s.textContent = lead;
-      a.append(s, document.createTextNode(p.short + ': ' + p.title));
-      return a;
-    };
-    if (i > 1) pager.append(mk(PAGES[i - 1], 'prev', 'Previous lesson'));
-    if (i < PAGES.length - 1 && i > 0) pager.append(mk(PAGES[i + 1], 'next', 'Next lesson'));
-  }
 
   // Self-check multiple choice: <div class="question" data-answer="b" data-why="...">
   document.querySelectorAll('.question[data-answer]').forEach(q => {
