@@ -10,7 +10,8 @@
     {id:'lesson-05', file:'lesson-05.html', title:'Background radiation', short:'Lesson 5', section:'Background radiation'},
     {id:'lesson-06', file:'lesson-06.html', title:'Random decay and half-life', short:'Lesson 6', section:'Half-life'},
     {id:'lesson-07', file:'lesson-07.html', title:'Half-life calculations and carbon dating', short:'Lesson 7', section:'Half-life'},
-    {id:'lesson-08', file:'lesson-08.html', title:'Radioactivity at work', short:'Lesson 8', section:'Radioactivity at work'}
+    {id:'lesson-08', file:'lesson-08.html', title:'Radioactivity at work', short:'Lesson 8', section:'Radioactivity at work'},
+    {id:'lesson-09', file:'lesson-09.html', title:'Nuclear debate', short:'Lesson 9', section:'Radioactivity at work'}
   ];
   const TASKS = [
     {id:'task-atomic-models', file:'task-atomic-models.html', title:'Formative task: Thomson to Rutherford', back:'lesson-02'},
@@ -29,7 +30,7 @@
   unit.textContent = 'Radioactivity';
   const where = document.createElement('span');
   where.className = 'where';
-  where.textContent = cur && cur.section ? cur.short + ' of 8 · ' + cur.section : (cur ? cur.title : '');
+  where.textContent = cur && cur.section ? cur.short + ' of 9 · ' + cur.section : (cur ? cur.title : '');
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', 'Unit pages');
   const links = [PAGES[0]];

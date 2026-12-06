@@ -6,8 +6,8 @@
 <title>Lesson 8 Radioactivity At Work</title>
 <link rel="stylesheet" href="unit.css">
 <style>
-.chooser{background:#fff;border-radius:10px;padding:1rem;color:var(--ink);margin-top:1.2rem}
-.chooser h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.chooser{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem;color:var(--ink);margin-top:1.2rem}
+.chooser h3{margin-top:0!important;font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
 .chooser .hint{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
 .cwrap{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:1rem}
 .jobs{display:grid;gap:.35rem;align-content:start}
@@ -36,14 +36,28 @@
   <div class="goals">
     <strong>By the end of this lesson you should be able to:</strong>
     <ul>
-      <li>Describe uses of radioisotopes in medicine, industry and power generation <span class="as">AS 7</span></li>
+      <li>Describe uses of radioisotopes in medicine and industry <span class="as">AS 7</span></li>
       <li>Choose a suitable isotope for a job using its radiation type, half-life and state <span class="as">AS 4, 6</span></li>
-      <li>Compare the energy released by nuclear and chemical processes</li>
     </ul>
   </div>
 
+</section>
+
+<section class="topic" id="s1">
+  <h2>1. How to choose a source</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Ask</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>What type of radiation?</td><td>It must reach the detector or the target. Inside the body, a tracer must give out gamma so it can be detected outside, and it should not ionise strongly.</td></tr>
+        <tr><td>How long a half-life?</td><td>Long enough to do the job, short enough not to stay dangerous. Tracers need hours; equipment that runs for years needs years.</td></tr>
+        <tr><td>Solid, liquid or gas?</td><td>A tracer has to mix with what it follows. A source in a machine should be a sealed solid.</td></tr>
+        <tr><td>Is it safe?</td><td>Consider the dose to people, how it is stored and how it will be disposed of.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="chooser" id="chooser">
-    <h2>Pick the right source for the job</h2>
+    <h3>Pick the right source for the job</h3>
     <p class="hint">Choose a job, decide what kind of source it needs, then check.</p>
     <div class="cwrap">
       <div class="jobs" id="jobs" role="group" aria-label="Jobs"></div>
@@ -65,26 +79,11 @@
   </div>
 </section>
 
-<section class="topic" id="s1">
-  <h2>1. How to choose a source</h2>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>Ask</th><th>Why it matters</th></tr></thead>
-      <tbody>
-        <tr><td>What type of radiation?</td><td>It must reach the detector or the target. Inside the body, a tracer must give out gamma so it can be detected outside, and it should not ionise strongly.</td></tr>
-        <tr><td>How long a half-life?</td><td>Long enough to do the job, short enough not to stay dangerous. Tracers need hours; equipment that runs for years needs years.</td></tr>
-        <tr><td>Solid, liquid or gas?</td><td>A tracer has to mix with what it follows. A source in a machine should be a sealed solid.</td></tr>
-        <tr><td>Is it safe?</td><td>Consider the dose to people, how it is stored and how it will be disposed of.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
 <section class="topic" id="s2">
   <h2>2. Medicine</h2>
   <ul>
     <li><strong>Tracers.</strong> Technetium-99m (gamma, half-life 6 hours) is injected and collects in the organ being studied. A gamma camera outside the body makes an image. It is the most widely used medical radioisotope.</li>
-    <li><strong>Radiotherapy from outside.</strong> Beams of gamma rays or X-rays are aimed at a tumour from several directions, so the tumour gets a high dose and healthy tissue a lower one.</li>
+    <li><strong>Radiotherapy from outside.</strong> Beams of gamma rays are aimed at a tumour from several directions, so the tumour gets a high dose and healthy tissue a lower one.</li>
     <li><strong>Radiotherapy from inside.</strong> Iodine-131 (beta and gamma, half-life 8 days) is swallowed and collects in the thyroid, where its beta particles kill cancer cells.</li>
     <li><strong>Sterilising equipment.</strong> Gamma rays from cobalt-60 kill bacteria on syringes and dressings already sealed in their packets. The equipment does not become radioactive.</li>
   </ul>
@@ -101,23 +100,8 @@
   <div class="keyword"><b>Irradiation or contamination?</b> Sterilised syringes and irradiated food are <strong>irradiated</strong>: exposed to radiation from outside, so they do not become radioactive. A leak tracer in a water pipe, or caesium from Chernobyl in grass, is <strong>contamination</strong>: the radioactive material itself is there, and keeps giving out radiation until it is removed or decays.</div>
 </section>
 
-<section class="topic" id="s4">
-  <h2>4. Power generation</h2>
-  <h3 style="margin-top:0">Fission</h3>
-  <p>A slow neutron is absorbed by a uranium-235 nucleus, which splits into two smaller nuclei and releases 2 or 3 more neutrons and a large amount of energy. Those neutrons can split more nuclei: a <strong>chain reaction</strong>. In a reactor, a <strong>moderator</strong> (water or graphite) slows the neutrons down so they can be absorbed, and control rods absorb neutrons so that on average exactly one goes on to cause another fission. Reactor fuel is only about 3–5% uranium-235; the rest is uranium-238. The energy heats water to make steam that turns turbines.</p>
-  <div class="energy" aria-label="Energy from one kilogram of fuel">
-    <div><span>1 kg of coal</span><span class="b" style="background:#5b6b78;width:2px"></span></div>
-    <div><span>1 kg of uranium-235</span><span class="b" style="background:#d98324;width:100%"></span></div>
-  </div>
-  <p style="font-size:.85rem;color:var(--muted);margin-top:0">The coal bar is shown at minimum width; to scale it would be invisible.</p>
-  <p>Fully fissioning 1 kg of uranium-235 releases about 3 million times more energy than burning 1 kg of coal, with no carbon dioxide. The waste products are radioactive and some have half-lives of thousands of years, so they must be stored safely for a very long time.</p>
-  <h3>Fusion</h3>
-  <p>Two light nuclei, such as hydrogen isotopes, join to make a heavier one and release energy. This powers the Sun. On Earth it needs temperatures above 100 million °C, so the fuel is held by magnetic fields. Experimental reactors such as <a href="https://www.ipp.mpg.de/5532945/w7x" target="_blank" rel="noopener">Wendelstein 7-X</a> in Germany are getting closer, and the UK plans a prototype fusion power plant, STEP, at West Burton in Nottinghamshire, targeted for 2040. No fusion plant yet produces electricity for the grid.</p>
-  <div class="keyword"><b>Discuss:</b> Is nuclear power the answer to our sustainable energy needs? Use evidence about energy, carbon emissions, waste, safety and cost.</div>
-</section>
-
 <section class="topic" id="task">
-  <h2>5. Summative task: choosing a radioactive source</h2>
+  <h2>4. Summative task: choosing a radioactive source</h2>
   <p>Evaluate the properties of radioactive sources and make justified choices for nine real scenarios. Justify every choice using state of matter, penetration and charge, half-life, and safety.</p>
   <p><a class="btn" href="https://pwilliamson-physics.github.io/Grade10/units/radioactivity/uses_of_radioactive_sources.html" target="_blank" rel="noopener">Open the summative task</a></p>
 </section>
