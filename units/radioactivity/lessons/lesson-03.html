@@ -41,7 +41,7 @@
 
   <div class="lab" id="lab">
     <h2>What stops each type of radiation?</h2>
-    <p class="hint">Switch the radiation types and absorbers on and off.</p>
+    <p class="hint">Switch the radiation types and absorbers on and off. Not to scale.</p>
     <div class="toggles"><span>Radiation</span>
       <label class="chip"><input type="checkbox" data-r="a" checked> Alpha α</label>
       <label class="chip"><input type="checkbox" data-r="b" checked> Beta β</label>
@@ -60,14 +60,16 @@
 <section class="topic" id="s1">
   <h2>1. Why are some nuclei radioactive?</h2>
   <p>Most nuclei are stable and stay the same forever. Some have the wrong balance of protons and neutrons, or too much energy. These <strong>unstable</strong> nuclei become more stable by giving out radiation. This is <strong>radioactive decay</strong>.</p>
-  <p>Decay is <strong>spontaneous</strong>: heating, squashing or chemically reacting the material does not change it. There are three main types.</p>
+  <p>Decay is <strong>spontaneous</strong>: heating, squashing or chemically reacting the material does not change the rate of decay. There are three main types.</p>
+  <p>Radioactivity was discovered by accident in 1896, when Henri Becquerel found that uranium salts fogged a wrapped photographic plate. Marie and Pierre Curie went on to find polonium and radium, and named the effect radioactivity.</p>
+  <div class="keyword"><b>Three words, three meanings.</b> <em>Radioactive material</em> contains unstable nuclei. <em>Radiation</em> is what they give out. <em>Radioactivity</em> is the process of giving it out. Radiation is not "stuff" that sticks to things.</div>
 </section>
 
 <section class="topic" id="s2">
   <h2>2. The three types</h2>
   <div class="props">
     <article class="a"><h3>Alpha (α)</h3><dl>
-      <dt>What it is</dt><dd>2 protons + 2 neutrons (a helium nucleus)</dd>
+      <dt>What it is</dt><dd>2 protons + 2 neutrons (a helium nucleus, with no electrons)</dd>
       <dt>Charge</dt><dd>+2</dd>
       <dt>Mass</dt><dd>4</dd>
       <dt>Ionising</dt><dd>Strongly</dd>
@@ -75,7 +77,7 @@
       <dt>Stopped by</dt><dd>A sheet of paper or skin</dd>
     </dl></article>
     <article class="b"><h3>Beta (β)</h3><dl>
-      <dt>What it is</dt><dd>A fast electron from the nucleus</dd>
+      <dt>What it is</dt><dd>A fast electron made in the nucleus when a neutron changes into a proton (not one of the atom's own electrons)</dd>
       <dt>Charge</dt><dd>−1</dd>
       <dt>Mass</dt><dd>Almost 0</dd>
       <dt>Ionising</dt><dd>Moderately</dd>
@@ -217,7 +219,7 @@
       // where does it stop?
       let end = 630, faded = false;
       if (k === 'a') end = on.paper ? X.paper.x : 300; // a few cm of air: further than the paper sits
-      if (k === 'b') end = on.paper ? (on.al ? X.al.x : (on.pb ? X.pb.x : 630)) : (on.al ? X.al.x : (on.pb ? X.pb.x : 630));
+      if (k === 'b') end = on.al ? X.al.x : (on.pb ? X.pb.x : 630);
       if (k === 'g') { faded = on.pb; end = 630; }
       const label = '<text x="80" y="' + (r.y - 12) + '" font-size="12" font-weight="700" fill="' + r.c + '">' + {a: 'α', b: 'β', g: 'γ'}[k] + '</text>';
       if (k === 'g') {

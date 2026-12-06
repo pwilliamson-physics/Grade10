@@ -40,7 +40,7 @@
 
   <div class="dice" id="dice">
     <h2>Modelling decay with dice</h2>
-    <p class="hint">Each die is an unstable nucleus. On every roll it has a 1 in 6 chance of decaying. Decayed dice are removed.</p>
+    <p class="hint">Each die is an unstable nucleus. On every roll it has a 1 in 6 chance of decaying. Decayed dice stand for nuclei that have changed into a daughter nucleus. They are still there, but no longer radioactive in the same way, so they are not rolled again.</p>
     <div class="dicewrap">
       <div>
         <div class="grid" id="grid" aria-hidden="true"></div>
@@ -62,7 +62,7 @@
 <section class="topic" id="s1">
   <h2>1. Random, but predictable</h2>
   <p>You cannot predict which die will come up next, and you cannot predict when a particular nucleus will decay. Radioactive decay is <strong>random</strong>.</p>
-  <p>But each nucleus has a fixed chance of decaying in the next second. With millions of nuclei, the same fraction decays in each equal time interval. That gives a smooth, predictable curve, just like the dice graph above.</p>
+  <p>But each nucleus has a fixed chance of decaying in the next second. With millions of nuclei, the same fraction decays in each equal time interval. That gives a smooth, predictable curve, just like the dice graph above. A curve that falls by the same fraction in each equal time is called <strong>exponential decay</strong>.</p>
   <div class="keyword"><b>Try it:</b> roll a new set of dice several times. The individual dice change every time, but it always takes about 4 rolls for half of them to go.</div>
 </section>
 
@@ -75,31 +75,49 @@
       <li>the activity (decays per second) of a sample to halve, or</li>
       <li>the count rate measured from a sample to halve.</li>
     </ul>
+    <p style="margin:.4rem 0 0">It is the number of radioactive nuclei that halves, not the mass of the sample: the daughter nuclei are still there.</p>
   </div>
-  <p>The half-life is the same whatever amount you start with. Each isotope has its own half-life: from fractions of a second for polonium-215 to 4.5 billion years for uranium-238.</p>
+  <p>The half-life is the same whatever amount you start with. Each isotope has its own half-life: for example, under 2 milliseconds for polonium-215 and 4.5 billion years for uranium-238.</p>
   <p>Activity is measured in <strong>becquerels</strong> (Bq): 1 Bq is one decay per second. A detector records a <strong>count rate</strong>, which is lower because it does not catch every emission.</p>
 </section>
 
 <section class="topic" id="s3">
   <h2>3. Reading half-life from a graph</h2>
   <div class="split">
-    <div class="fig"><svg id="hlSvg" viewBox="0 0 420 300" role="img" aria-label="Activity of a source against time, falling from 400 counts per second"></svg></div>
+    <div class="fig"><svg id="hlSvg" viewBox="0 0 420 300" role="img" aria-label="Count rate of a source against time, falling from 400 counts per second"></svg></div>
     <div class="reader">
       <ol>
-        <li>Read the starting activity: 400 counts per second.</li>
+        <li>Read the starting count rate: 400 counts per second.</li>
         <li>Halve it: 200 counts per second.</li>
         <li>Go across to the curve, then down to the time axis.</li>
       </ol>
       <label for="tSlide">Move the time line</label>
       <input type="range" id="tSlide" min="0" max="75" step="0.5" value="0">
-      <p class="val" aria-live="polite">At <b id="tVal">0</b> hours the activity is <b id="aVal">400</b> counts per second.</p>
+      <p class="val" aria-live="polite">At <b id="tVal">0</b> hours the count rate is <b id="aVal">400</b> counts per second.</p>
       <details class="ans"><summary>What is the half-life?</summary><div>15 hours. It also takes 15 hours to fall from 200 to 100, and another 15 hours from 100 to 50: the half-life does not change.</div></details>
     </div>
   </div>
 </section>
 
+<section class="topic" id="practice">
+  <h2>4. Practice: find the half-life</h2>
+  <div class="split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))">
+    <div>
+      <h3 style="margin-top:0">Graph A</h3>
+      <div class="fig"><svg id="pA" viewBox="0 0 420 300" role="img" aria-label="Practice graph A: count rate against time in minutes"></svg></div>
+      <details class="ans"><summary>Show the answer</summary><div>Start: 800 counts per minute. Half: 400, reached at <strong>20 minutes</strong>. Check: 200 at 40 minutes.</div></details>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Graph B: subtract background first</h3>
+      <div class="fig"><svg id="pB" viewBox="0 0 420 300" role="img" aria-label="Practice graph B: measured count rate including a background of 20 counts per minute, against time in days"></svg></div>
+      <p style="font-size:.95rem">The background count rate is 20 counts per minute (dashed line).</p>
+      <details class="ans"><summary>Show the answer</summary><div>Start: 340 − 20 = 320 from the source. Half: 160, so look for a measured reading of 160 + 20 = 180. That is at <strong>8 days</strong>. If you forget the background you get the wrong answer.</div></details>
+    </div>
+  </div>
+</section>
+
 <section class="topic" id="check">
-  <h2>4. Check your understanding</h2>
+  <h2>5. Check your understanding</h2>
 
   <div class="question" data-answer="b">
     <p><span class="qnum">1</span>Which statement about radioactive decay is true?</p>
@@ -133,6 +151,18 @@
     </div>
     <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
     <p class="why" hidden>½ × ½ × ½ × ½ = 1/16.</p>
+  </div>
+
+  <div class="question" data-answer="d">
+    <p><span class="qnum">4</span>A sample has a half-life of 2 hours. When will it have all decayed?</p>
+    <div class="opts">
+      <label><input type="radio" name="q4" value="a"> After 4 hours</label>
+      <label><input type="radio" name="q4" value="b"> After 8 hours</label>
+      <label><input type="radio" name="q4" value="c"> After 1 hour</label>
+      <label><input type="radio" name="q4" value="d"> Never completely: it keeps halving</label>
+    </div>
+    <div class="check-row"><button class="btn" type="button">Check</button><span class="fb" aria-live="polite"></span></div>
+    <p class="why" hidden>Each half-life halves what is left, so it never quite reaches zero.</p>
   </div>
 </section>
 
@@ -219,6 +249,27 @@
   const sl = document.getElementById('tSlide');
   sl.addEventListener('input', () => drawHL(+sl.value));
   drawHL(0);
+
+  // Practice graphs
+  const practice = (id, fn, tmax, tstep, ymax, ystep, xl, bg) => {
+    const el = document.getElementById(id);
+    const X2 = s => l + s / tmax * (W - l - r), Y2 = a => t + (1 - a / ymax) * (H - t - b);
+    let h = '<g stroke="#e3e9ef">';
+    for (let a = 0; a <= ymax; a += ystep / 2) h += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y2(a) + '" y2="' + Y2(a) + '"/>';
+    for (let q = 0; q <= tmax; q += tstep / 2) h += '<line y1="' + t + '" y2="' + (H - b) + '" x1="' + X2(q) + '" x2="' + X2(q) + '"/>';
+    h += '</g><g font-size="12" fill="#5b6b78" text-anchor="end">';
+    for (let a = 0; a <= ymax; a += ystep) h += '<text x="' + (l - 6) + '" y="' + (Y2(a) + 4) + '">' + a + '</text>';
+    h += '<text transform="translate(14 ' + ((t + H - b) / 2) + ') rotate(-90)" text-anchor="middle">Count rate (counts/min)</text></g><g font-size="12" fill="#5b6b78" text-anchor="middle">';
+    for (let q = 0; q <= tmax; q += tstep) h += '<text x="' + X2(q) + '" y="' + (H - b + 16) + '">' + q + '</text>';
+    h += '<text x="' + ((l + W) / 2) + '" y="' + (H - 6) + '">' + xl + '</text></g>';
+    if (bg) h += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y2(bg) + '" y2="' + Y2(bg) + '" stroke="#d98324" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (l + 8) + '" y="' + (Y2(bg) - 6) + '" font-size="12" fill="#a85f12">background, 20 counts/min</text>';
+    let d = '';
+    for (let q = 0; q <= tmax; q += tmax / 150) d += (q ? 'L' : 'M') + X2(q).toFixed(1) + ' ' + Y2(fn(q)).toFixed(1);
+    h += '<path d="' + d + '" fill="none" stroke="#173a5e" stroke-width="3"/>';
+    el.innerHTML = h;
+  };
+  practice('pA', q => 800 * Math.pow(0.5, q / 20), 100, 20, 800, 200, 'Time (minutes)', 0);
+  practice('pB', q => 320 * Math.pow(0.5, q / 8) + 20, 40, 8, 400, 100, 'Time (days)', 20);
 }
 </script>
 </body>
