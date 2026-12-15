@@ -1,21 +1,19 @@
 /* Radioactivity unit: shared navigation and self-check questions.
-   Each page sets <body data-page="lesson-01"> and includes this script at the end of <body>. */
+   Each page sets <body data-page="section-1"> and includes this script at the end of <body>. */
 {
   const PAGES = [
     {id:'index', file:'index.html', title:'Unit overview', short:'Overview'},
-    {id:'lesson-01', file:'lesson-01.html', title:'The changing atom: from Boyle to Thomson', short:'Lesson 1', section:'How the atom model has changed'},
-    {id:'lesson-02', file:'lesson-02.html', title:'The nuclear atom', short:'Lesson 2', section:'How the atom model has changed'},
-    {id:'lesson-03', file:'lesson-03.html', title:'Alpha, beta and gamma', short:'Lesson 3', section:'Alpha, beta and gamma radiation'},
-    {id:'lesson-04', file:'lesson-04.html', title:'Decay equations and decay chains', short:'Lesson 4', section:'Alpha, beta and gamma radiation'},
-    {id:'lesson-05', file:'lesson-05.html', title:'Background radiation', short:'Lesson 5', section:'Background radiation'},
-    {id:'lesson-06', file:'lesson-06.html', title:'Random decay and half-life', short:'Lesson 6', section:'Half-life'},
-    {id:'lesson-07', file:'lesson-07.html', title:'Half-life calculations and carbon dating', short:'Lesson 7', section:'Half-life'},
-    {id:'lesson-08', file:'lesson-08.html', title:'Radioactivity at work', short:'Lesson 8', section:'Radioactivity at work'},
-    {id:'lesson-09', file:'lesson-09.html', title:'Nuclear debate', short:'Lesson 9', section:'Radioactivity at work'}
+    {id:'section-1', file:'section-1.html', title:'How the atom model has changed', short:'Section 1', n:1},
+    {id:'section-2', file:'section-2.html', title:'Alpha, beta, gamma and background radiation', short:'Section 2', n:2},
+    {id:'section-3', file:'section-3.html', title:'Decay equations and decay chains', short:'Section 3', n:3},
+    {id:'section-4', file:'section-4.html', title:'Random decay and half-life', short:'Section 4', n:4},
+    {id:'section-5', file:'section-5.html', title:'Half-life calculations and carbon dating', short:'Section 5', n:5},
+    {id:'section-6', file:'section-6.html', title:'Nuclear debate', short:'Section 6', n:6},
+    {id:'assessment', file:'assessment-radioactivity-at-work.html', title:'Assessment: Radioactivity at work', n:'A'}
   ];
   const TASKS = [
-    {id:'task-atomic-models', file:'task-atomic-models.html', title:'Formative task: Thomson to Rutherford', back:'lesson-02'},
-    {id:'task-carbon-dating', file:'task-carbon-dating.html', title:'Formative task: carbon dating', back:'lesson-07'}
+    {id:'task-atomic-models', file:'task-atomic-models.html', title:'Formative task: Thomson to Rutherford', back:'section-1'},
+    {id:'task-carbon-dating', file:'task-carbon-dating.html', title:'Formative task: carbon dating', back:'section-5'}
   ];
   const here = document.body.dataset.page;
   const task = TASKS.find(p => p.id === here);
@@ -30,7 +28,7 @@
   unit.textContent = 'Radioactivity';
   const where = document.createElement('span');
   where.className = 'where';
-  where.textContent = cur && cur.section ? cur.short + ' of 9 · ' + cur.section : (cur ? cur.title : '');
+  where.textContent = !cur ? '' : cur.short && cur.n ? cur.short + ' · ' + cur.title : cur.title;
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', 'Unit pages');
   const links = [PAGES[0]];
@@ -49,7 +47,8 @@
   document.body.prepend(bar);
 
   // Glossary panel: data comes from glossary.js, loaded on first open
-  const lessonNo = cur && cur.section ? i : task ? +task.back.slice(-1) : 0;
+  const lessonNo = cur && cur.n ? cur.n : task ? PAGES.find(p => p.id === task.back).n : 0;
+  const secName = n => n === 'A' ? 'Assessment' : 'Section ' + n;
   let panel, back, lang = 'en', scope = lessonNo ? 'lesson' : 'all', query = '';
   try { lang = localStorage.getItem('radio-gloss-lang') || 'en'; } catch (e) {}
   const loadData = () => new Promise((res, rej) => {
@@ -73,7 +72,7 @@
     rows.forEach(r => {
       const div = document.createElement('div'); div.className = 'item';
       const dt = document.createElement('dt'); dt.textContent = r[1];
-      const ls = document.createElement('span'); ls.className = 'ls'; ls.textContent = 'Lesson ' + r[0]; dt.appendChild(ls);
+      const ls = document.createElement('span'); ls.className = 'ls'; ls.textContent = secName(r[0]); dt.appendChild(ls);
       const dd = document.createElement('dd'); dd.textContent = r[2];
       div.append(dt, dd);
       if (lang !== 'en') {
@@ -95,7 +94,7 @@
     panel.innerHTML = '<header><h2>Glossary</h2><button type="button" class="x" aria-label="Close glossary">✕</button></header>' +
       '<div class="tools"><div class="langs" role="group" aria-label="Language"></div>' +
       '<div class="row2"><input type="search" id="gloss-search" placeholder="Search words" aria-label="Search the glossary">' +
-      '<div class="scope" role="group" aria-label="Which words">' + (lessonNo ? '<button type="button" data-s="lesson">This lesson</button>' : '') + '<button type="button" data-s="all">Whole unit</button></div></div></div>' +
+      '<div class="scope" role="group" aria-label="Which words">' + (lessonNo ? '<button type="button" data-s="lesson">' + (lessonNo === 'A' ? 'This page' : 'This section') + '</button>' : '') + '<button type="button" data-s="all">Whole unit</button></div></div></div>' +
       '<div class="list"></div>';
     const langs = panel.querySelector('.langs');
     window.GLOSSARY_LANGS.forEach(L => {
